@@ -1,4 +1,47 @@
 {
-  "son_guncelleme": null,
-  "firsatlar": {}
+  "son_guncelleme": "2026-12-11T14:37:02+00:00",
+  "firsatlar": {
+    "9db05463bff7": {
+      "ad": "TP-Link Tapo C210 3 MP 2K IP Wi-Fi Güvenlik Kamerası",
+      "fiyat": 999.0,
+      "link": "https://www.akakce.com/guvenlik-kamerasi/en-ucuz-tp-link-tapo-c210-ev-guvenligi-icin-pan-tilt-kablosuz-kamera-fiyati,201390126.html",
+      "tarih": "2026-12-11T14:36:47+00:00"
+    },
+    "b2d146aa8abc": {
+      "ad": "Corby Zoom Pro CX007 Smart Kameralı Drone",
+      "fiyat": 1999.0,
+      "link": "https://www.akakce.com/drone/en-ucuz-corby-cx007-zoom-pro-smart-fiyati,487582269.html",
+      "tarih": "2026-12-11T14:36:50+00:00"
+    },
+    "20d1afc06aee": {
+      "ad": "Bialetti Brikka 4 Cup Moka Pot",
+      "fiyat": 4099.9,
+      "link": "https://www.akakce.com/moka-pot/en-ucuz-bialetti-brikka-4-cup-fiyati,728678514.html",
+      "tarih": "2026-12-11T14:36:52+00:00"
+    },
+    "efa1648b9483": {
+      "ad": "Einhell TE-VC 18/10 Li-Solo Islak Kuru Akülü Süpürge",
+      "fiyat": 5199.0,
+      "link": "https://www.akakce.com/sanayi-tipi-supurge/en-ucuz-einhell-te-vc-18-10-li-solo-aku-dahil-degil-islak-kuru-akulu-supurge-fiyati,1099832701.html",
+      "tarih": "2026-12-11T14:36:54+00:00"
+    },
+    "b7377bdcdcfb": {
+      "ad": "Singer Heavy Duty 4432 Dikiş Makinesi",
+      "fiyat": 10599.0,
+      "link": "https://www.akakce.com/dikis-makinesi/en-ucuz-singer-heavy-duty-4432-fiyati,521174704.html",
+      "tarih": "2026-12-11T14:36:56+00:00"
+    },
+    "77ee32f63528": {
+      "ad": "Synology DS925 Plus 4 GB 6 Yuvalı 108 TB Destekli NAS Depolama Ünitesi",
+      "fiyat": 54786.0,
+      "link": "https://www.akakce.com/nas-depolama-uniteleri/en-ucuz-synology-ds925-plus-4-gb-6-yuvali-108-tb-destekli-fiyati,1131589775.html",
+      "tarih": "2026-12-11T14:36:58+00:00"
+    },
+    "323d7c4350ff": {
+      "ad": "Asus Zenbook S 16 OLED UM5606WA-RK295W Ryzen AI 9 HX 370 32 GB 1 TB SSD Radeon 890M 16\" W11H Notebook",
+      "fiyat": 110400.0,
+      "link": "https://www.akakce.com/laptop-notebook/en-ucuz-asus-zenbook-s-16-oled-um5606wa-rk295w-ryzen-ai-9-hx-370-32-gb-1-tb-ssd-radeon-890m-16-notebook-fiyati,811440817.html",
+      "tarih": "2026-12-11T14:37:00+00:00"
+    }
+  }
 }
