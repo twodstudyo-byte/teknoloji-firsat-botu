@@ -21,8 +21,10 @@ import time
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 
-from ai_filtre import ai_ile_filtrele, supheli_mi
+from ai_filtre import ai_ile_filtrele, garanti_tahmini, supheli_mi
 from ayarlar import (
+    B2B_MIN_AVANTAJ_ORANI,
+    B2B_MIN_KAR_TL,
     BILDIRIM_ARASI_MAX,
     BILDIRIM_ARASI_MIN,
     BILDIRIM_SOGUMA_SAATI,
@@ -40,7 +42,7 @@ from ayarlar import (
     takip_listesi_oku,
     tl_formatla,
 )
-from bildirim import indirim_mesaji, telegram_gonder
+from bildirim import abonelere_gonder, indirim_mesaji
 from trend_bulucu import (
     kategori_firsatlari,
     ozel_sayfa_firsatlari,
@@ -84,6 +86,9 @@ def _zenginlestir(urun: Urun) -> tuple[Urun, str]:
         try:
             detay = akakce_detay(urun.link)
             if detay and detay.fiyat > 0:
+                detay.garanti = urun.garanti or garanti_tahmini(detay.baslik)
+                if not detay.piyasa_ort:
+                    detay.piyasa_ort = urun.piyasa_ort
                 return detay, "Akakçe teklif detayı kullanıldı"
         except Exception as hata:
             log(f"  ↳ Akakçe detayı alınamadı ({hata}); liste fiyatı kullanılıyor.")
@@ -214,6 +219,7 @@ def _bildirim_gonder(
     ilk_oran: float | None = None,
     ilk_eski: float | None = None,
     ilk_yuksek: bool = False,
+    piyasa_ort: float = 0.0,
 ) -> bool:
     """
     Geçmişi günceller, gerekiyorsa Telegram bildirimi atar.
@@ -250,6 +256,22 @@ def _bildirim_gonder(
             eski = ilk_eski
         if not oran and ilk_oran:
             oran = ilk_oran
+
+    # B2B kapısı: piyasa ortalaması biliniyorsa telefoncu fırsatı için
+    # en az %10 avantaj veya en az B2B_MIN_KAR_TL kâr şartı aranır.
+    if piyasa_ort and piyasa_ort > 0 and not hedef_vurdu:
+        if piyasa_ort > urun.fiyat:
+            avantaj = (piyasa_ort - urun.fiyat) / piyasa_ort * 100.0
+            kar = piyasa_ort - urun.fiyat
+            if avantaj < B2B_MIN_AVANTAJ_ORANI and kar < B2B_MIN_KAR_TL:
+                log(
+                    f"  ✓ B2B eşiği altı: avantaj %{avantaj:.1f}, kâr {tl_formatla(kar)} "
+                    f"(piyasa ort {tl_formatla(piyasa_ort)})"
+                )
+                return False
+        else:
+            log(f"  ✓ Piyasa ortalaması altında değil ({tl_formatla(urun.fiyat)})")
+            return False
     daha_da_dustu = (
         son_bildirim_fiyati is None or urun.fiyat < float(son_bildirim_fiyati)
     )
@@ -264,9 +286,15 @@ def _bildirim_gonder(
         log("  🚨 Yüksek indirim: soğuma süresi alarm kartı için aşıldı.")
 
     mesaj = indirim_mesaji(
-        urun, eski, oran, hedef=hedef_vurdu, yeni_dip=yeni_dip, yuksek=yuksek
+        urun,
+        eski,
+        oran,
+        hedef=hedef_vurdu,
+        yeni_dip=yeni_dip,
+        yuksek=yuksek,
+        piyasa_ort=piyasa_ort,
     )
-    if telegram_gonder(mesaj):
+    if abonelere_gonder(mesaj):
         kayit["son_bildirim"] = simdi()
         kayit["son_bildirim_fiyati"] = urun.fiyat
         gecmis["urunler"][str(item["id"])] = kayit
@@ -342,6 +370,22 @@ def _kategori_urun_gonder(item: dict, aday: dict, bildir: bool = True) -> bool:
             if 0 < dusus < 100:
                 eski = urun.fiyat / (1.0 - dusus / 100.0)
 
+    # B2B kapısı (kategori): piyasa göstergesi Akakçe teklif ortalaması,
+    # adayın piyasa_ort alanı veya düşüş öncesi fiyattır.
+    piyasa_ort = float(urun.piyasa_ort or aday.get("piyasa_ort") or 0) or (eski or 0.0)
+    if gonder and piyasa_ort:
+        if piyasa_ort > urun.fiyat:
+            avantaj = (piyasa_ort - urun.fiyat) / piyasa_ort * 100.0
+            kar = piyasa_ort - urun.fiyat
+            if avantaj < B2B_MIN_AVANTAJ_ORANI and kar < B2B_MIN_KAR_TL:
+                log(
+                    f"  ✓ B2B eşiği altı (kategori): avantaj %{avantaj:.1f}, "
+                    f"kâr {tl_formatla(kar)} ({urun.baslik[:50]})"
+                )
+                gonder = False
+        else:
+            gonder = False
+
     kayit = dict(prev) if prev else {"sorgu": aday.get("link"), "olusturma": simdi(), "gecmis": []}
     kayit["sorgu"] = aday.get("link") or kayit.get("sorgu")
     kayit["ad"] = urun.baslik
@@ -376,8 +420,10 @@ def _kategori_urun_gonder(item: dict, aday: dict, bildir: bool = True) -> bool:
     gonderildi = False
     yuksek = bool(oran and oran >= YUKSEK_INDIRIM_ORANI)
     if gonder and bildir:
-        mesaj = indirim_mesaji(urun, eski, oran, yeni_dip=bool(prev), yuksek=yuksek)
-        if telegram_gonder(mesaj):
+        mesaj = indirim_mesaji(
+            urun, eski, oran, yeni_dip=bool(prev), yuksek=yuksek, piyasa_ort=piyasa_ort
+        )
+        if abonelere_gonder(mesaj):
             kayit["son_bildirim"] = simdi()
             kayit["son_bildirim_fiyati"] = urun.fiyat
             gonderildi = True
@@ -483,6 +529,11 @@ def tara_ve_bildir(
                                 )
                             ]
                             uygun.sort(key=lambda u: u.fiyat)
+                            _yedek_ort = (
+                                sum(u.fiyat for u in uygun) / len(uygun)
+                                if uygun
+                                else 0.0
+                            )
                             firsatlar = [
                                 {
                                     "ad": u.baslik,
@@ -493,6 +544,7 @@ def tara_ve_bildir(
                                     "site": u.site,
                                     "magaza": u.magaza,
                                     "kaynak": "yedek_kaynak",
+                                    "piyasa_ort": _yedek_ort,
                                 }
                                 for u in uygun[:kategori_maks]
                             ]
@@ -595,8 +647,12 @@ def tara_ve_bildir(
                             )
                             ortalama_alti = (
                                 len(fiyatlar) >= 2
-                                and ortalama > 0
-                                and secili.fiyat < ortalama
+                                and ortalama > secili.fiyat
+                                and (
+                                    (ortalama - secili.fiyat) / ortalama * 100.0
+                                    >= B2B_MIN_AVANTAJ_ORANI
+                                    or (ortalama - secili.fiyat) >= B2B_MIN_KAR_TL
+                                )
                             )
                             bulunan_dusus = float(item.get("bulunan_dusus") or 0)
                             aktif_indirim = bulunan_dusus >= TREND_MIN_DUSUS
@@ -615,6 +671,12 @@ def tara_ve_bildir(
                                     ilk_oran = (
                                         (ortalama - secili.fiyat) / ortalama * 100.0
                                     )
+                    # Piyasa ortalaması: Akakçe teklif ortalaması varsa o,
+                    # yoksa onaylı adayların aritmetik ortalaması.
+                    _fiyatlar = [u.fiyat for u in onayli if u.fiyat]
+                    piyasa_ort = float(secili.piyasa_ort or 0) or (
+                        sum(_fiyatlar) / len(_fiyatlar) if len(_fiyatlar) >= 2 else 0.0
+                    )
                     bagli = (
                         _bildirim_gonder(
                             item,
@@ -623,6 +685,7 @@ def tara_ve_bildir(
                             ilk_oran=ilk_oran,
                             ilk_eski=ilk_eski,
                             ilk_yuksek=ilk_yuksek,
+                            piyasa_ort=piyasa_ort,
                         )
                         if bildir
                         else False

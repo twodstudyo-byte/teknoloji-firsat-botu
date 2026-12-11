@@ -23,11 +23,12 @@ import re
 import sys
 import threading
 import time
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 import requests
 
 from ayarlar import (
+    ABONELER_DOSYASI,
     BILDIRIM_SOGUMA_SAATI,
     GECMIS_DOSYASI,
     MIN_INDIRIM_ORANI,
@@ -42,7 +43,7 @@ from ayarlar import (
     takip_listesi_oku,
     tl_formatla,
 )
-from bildirim import telegram_gonder
+from bildirim import aktif_abone_idleri, aboneleri_oku, telegram_gonder
 from fiyat_takip import canli_dongu, tara_ve_bildir
 from magaza_tarayici import fiyat_ayikla
 from trend_bulucu import genis_kaynak_bul, trend_mesaji, trend_takibe_al, trendleri_getir
@@ -71,6 +72,9 @@ def yardim_metni() -> str:
         "• <code>/sil 2</code> — listeden 2 numaralı ürünü çıkar\n"
         "• <code>/tara</code> — beklemeden hemen tara (fırsatlar tek tek gelir)\n"
         "• <code>/sifirla</code> — bot hafızasını sıfırla ve tüm listeyi baştan tara\n"
+        "• <code>/abone_ekle &lt;telegram_id&gt; &lt;gun&gt;</code> — telefoncu abonesi ekle (admin)\n"
+        "• <code>/abone_sil &lt;telegram_id&gt;</code> — abone erişimini kapat (admin)\n"
+        "• <code>/aboneler</code> — aktif aboneler ve kalan günler (admin)\n"
         "• <code>/durum</code> — bot ve canlı akış durumu\n\n"
         "📬 Bulunan her fırsat, liste beklemeden <b>tek tek</b> mesaj olarak gelir "
         "(aynı ürün aynı fiyattan tekrar atılmaz).\n\n"
@@ -341,6 +345,96 @@ def komut_durdur() -> str:
     return "⏸️ Canlı akış zaten durgun.\nBaşlatmak için: <code>/baslat</code>"
 
 
+def _abone_bitis_parse(deger) -> datetime | None:
+    try:
+        tarih = datetime.fromisoformat(str(deger or ""))
+    except ValueError:
+        return None
+    if tarih.tzinfo is None:
+        tarih = tarih.replace(tzinfo=timezone.utc)
+    return tarih
+
+
+def komut_abone_ekle(metin: str) -> str:
+    parcalar = metin.strip().split()
+    if len(parcalar) < 2:
+        return "❌ Kullanım: <code>/abone_ekle &lt;telegram_id&gt; &lt;gun&gt;</code>"
+    telegram_id = parcalar[0].strip()
+    try:
+        gun = float(parcalar[1])
+    except ValueError:
+        return "❌ Gün sayı olmalı. Örnek: <code>/abone_ekle 123456789 30</code>"
+    if gun <= 0:
+        return "❌ Gün 0'dan büyük olmalı."
+
+    liste = aboneleri_oku()
+    simdi_dt = datetime.now(timezone.utc)
+    for abone in liste:
+        if str(abone.get("telegram_id")) == telegram_id:
+            bitis = _abone_bitis_parse(abone.get("bitis"))
+            baslangic = max(simdi_dt, bitis) if bitis else simdi_dt
+            yeni_bitis = baslangic + timedelta(days=gun)
+            abone["bitis"] = yeni_bitis.isoformat(timespec="seconds")
+            abone["gun"] = gun
+            json_yaz(ABONELER_DOSYASI, liste)
+            kalan = (yeni_bitis - simdi_dt).total_seconds() / 86400
+            return (
+                f"✅ Abone uzatıldı: <code>{_kacis(telegram_id)}</code>\n"
+                f"📅 Kalan: ~{kalan:.0f} gün · Bitiş: {_kacis(str(yeni_bitis.date()))}"
+            )
+
+    yeni_bitis = simdi_dt + timedelta(days=gun)
+    liste.append(
+        {
+            "telegram_id": telegram_id,
+            "eklenme": datetime.now().isoformat(timespec="seconds"),
+            "gun": gun,
+            "bitis": yeni_bitis.isoformat(timespec="seconds"),
+        }
+    )
+    json_yaz(ABONELER_DOSYASI, liste)
+    return (
+        f"✅ Abone eklendi: <code>{_kacis(telegram_id)}</code>\n"
+        f"📅 Süre: {gun:g} gün · Bitiş: {_kacis(str(yeni_bitis.date()))}"
+    )
+
+
+def komut_abone_sil(metin: str) -> str:
+    parcalar = metin.strip().split()
+    if not parcalar:
+        return "❌ Kullanım: <code>/abone_sil &lt;telegram_id&gt;</code>"
+    telegram_id = parcalar[0].strip()
+    liste = aboneleri_oku()
+    yeni = [a for a in liste if str(a.get("telegram_id")) != telegram_id]
+    if len(yeni) == len(liste):
+        return f"ℹ️ Abone bulunamadı: <code>{_kacis(telegram_id)}</code>"
+    json_yaz(ABONELER_DOSYASI, yeni)
+    return f"🗑️ Abone silindi: <code>{_kacis(telegram_id)}</code>"
+
+
+def komut_aboneler() -> str:
+    liste = aboneleri_oku()
+    if not liste:
+        return "👥 Abone yok.\nEklemek için: <code>/abone_ekle &lt;telegram_id&gt; &lt;gun&gt;</code>"
+    simdi_dt = datetime.now(timezone.utc)
+    satirlar = [f"👥 <b>ABONELER ({len(liste)})</b>", ""]
+    aktif_sayisi = 0
+    for abone in liste:
+        bitis = _abone_bitis_parse(abone.get("bitis"))
+        telegram_id = _kacis(str(abone.get("telegram_id")))
+        if bitis and bitis > simdi_dt:
+            aktif_sayisi += 1
+            kalan = (bitis - simdi_dt).total_seconds() / 86400
+            satirlar.append(
+                f"✅ <code>{telegram_id}</code> · ~{kalan:.0f} gün kaldı "
+                f"(bitiş {_kacis(str(bitis.date()))})"
+            )
+        else:
+            satirlar.append(f"⌛ <code>{telegram_id}</code> · süresi doldu")
+    satirlar += ["", f"Aktif abone: <b>{aktif_sayisi}</b>"]
+    return "\n".join(satirlar)
+
+
 def komut_sifirla() -> str:
     """
     Yalnızca yetkili sohbetten kabul edilir (ana döngü chat kontrolü yapar).
@@ -409,6 +503,7 @@ def komut_durum() -> str:
         f"📋 Takip: {len(liste)} öğe\n"
         f"📂 Geniş havuz: {kategori_adet} kategori/sayfa · canlı akış {canli}\n"
         f"🔥 Trend takibi: {trend_adet} ürün · son kontrol {_kacis(trend_son)}\n"
+        f"👥 Aktif abone: {len(aktif_abone_idleri())}\n"
         f"🕒 Son güncelleme: {_kacis(str(son))}\n"
         f"🎯 İndirim eşiği: %{MIN_INDIRIM_ORANI:g}\n"
         f"⏱️ Bildirim soğuması: {BILDIRIM_SOGUMA_SAATI:g} saat\n"
@@ -458,6 +553,12 @@ def komutu_isle(metin: str) -> str | None:
         return komut_tara()
     if komut == "/sifirla":
         return komut_sifirla()
+    if komut == "/abone_ekle":
+        return komut_abone_ekle(kalan)
+    if komut == "/abone_sil":
+        return komut_abone_sil(kalan)
+    if komut == "/aboneler":
+        return komut_aboneler()
     if komut == "/durum":
         return komut_durum()
     if komut:
@@ -492,6 +593,9 @@ def _komutlari_kur() -> None:
         {"command": "sil", "description": "Listeden ürün çıkar"},
         {"command": "tara", "description": "Hemen tara"},
         {"command": "sifirla", "description": "Bot hafızasını sıfırla ve baştan tara"},
+        {"command": "abone_ekle", "description": "Telefoncu abonesi ekle (admin)"},
+        {"command": "abone_sil", "description": "Abone erişimini kapat (admin)"},
+        {"command": "aboneler", "description": "Aktif aboneler ve kalan günler (admin)"},
         {"command": "durum", "description": "Bot durumunu göster"},
         {"command": "yardim", "description": "Yardım"},
     ]

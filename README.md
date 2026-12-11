@@ -120,6 +120,25 @@ Komutsuz da yazabilirsiniz: `iPhone 16 Pro Max` göndermek ürünü,
   özel biçimde gider; fiyat son bildirilenden daha da düştüyse
   soğuma süresi bu kart için uygulanmaz.
 
+## B2B Telefoncu Al-Sat Radarı
+
+Takip listesi yalnızca yüksek ticari değerli sıfır telefonlardan oluşur:
+iPhone 13/14/15/15 Pro Max/16 Pro/16 Pro Max, Samsung Galaxy
+S23/S24 Ultra/A55/A35, Xiaomi Redmi Note 13 Pro/14, Poco X7 Pro/F6.
+
+- **Kâr kapısı:** Kart yalnızca dip fiyat piyasa ortalamasının en az
+  %10 altında **veya** net 1.500 TL+ al-sat kârı bırakıyorsa gider
+  (`B2B_MIN_AVANTAJ_ORANI`, `B2B_MIN_KAR_TL`).
+- **Garanti rozeti:** Groq başlığı analiz edip rozet ekler:
+  `✅ TR Distribütör Garantili (Sıfır)` veya `⚠️ İthalatçı Garantili`.
+  Yenilenmiş/teşhir/outlet/yurt dışı/replika ilanlar elenir.
+- **Abonelik:** Fırsat kartları admin + `VIP_KANAL_ID` kanalı +
+  `aboneler.json` içindeki aktif abonelere aynı anda gider.
+  Admin komutları: `/abone_ekle <telegram_id> <gun>`, `/abone_sil`,
+  `/aboneler`. Not: Render'da `aboneler.json` kalıcı disk olmadığı
+  için redeploy'da sıfırlanabilir; kalıcı kanal için `VIP_KANAL_ID`
+  ortam değişkenini kullanın.
+
 Son token TL eki, ondalık ayraç veya 10.000+ değer taşıyorsa hedef fiyat
 sayılır. Böylece "RTX 4070" gibi model numaraları yanlışlıkla hedef olmaz.
 

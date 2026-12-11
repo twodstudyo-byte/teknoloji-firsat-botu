@@ -46,6 +46,8 @@ class Urun:
     link: str
     magaza: str = ""
     stok: bool = True
+    garanti: str = ""
+    piyasa_ort: float = 0.0
 
     def sozluk(self) -> dict:
         return {
@@ -211,6 +213,7 @@ def jsonld_den_urun(url: str, veri: dict, site: str, varsayilan_magaza: str) -> 
             link=tam_link,
             magaza=satici or varsayilan_magaza,
             stok=True,
+            piyasa_ort=sum(g[0] for g in gecerli) / len(gecerli),
         )
 
     # AggregateOffer dışında tek fiyat alanı kalmış olabilir.
@@ -354,6 +357,14 @@ def istek(url: str, deneme: int = 2) -> str:
         if i < deneme - 1:
             time.sleep(random.uniform(1.0, 2.0))
     raise RuntimeError(f"İstek başarısız: {url} ({son_hata})")
+
+
+def _sepette_fiyat(metin: str) -> float | None:
+    """Kart metnindeki 'SEPETTE x TL' tutarını gerçek ödenecek fiyat sayar."""
+    eslesme = re.search(r"sepette[^0-9]{0,12}([\d\.,]+)\s*TL", metin or "", re.I)
+    if not eslesme:
+        return None
+    return fiyat_ayikla(eslesme.group(1) + " TL")
 
 
 def _html_al(
@@ -940,8 +951,9 @@ def n11_ara(sorgu: str, tarayici: Tarayici) -> list[Urun]:
                 continue
             baslik = re.split(r"\s+\(\d+\)\s+", alan.get_text(" ", strip=True))[0].strip()
         fiyat_el = kart.select_one(".priceInfo, .newPrice, ins")
-        fiyat = fiyat_ayikla(
-            fiyat_el.get_text(" ", strip=True) if fiyat_el else kart.get_text(" ", strip=True)
+        kart_metni = kart.get_text(" ", strip=True)
+        fiyat = _sepette_fiyat(kart_metni) or fiyat_ayikla(
+            fiyat_el.get_text(" ", strip=True) if fiyat_el else kart_metni
         )
         if not baslik or not fiyat or not href:
             continue
@@ -969,11 +981,12 @@ def pazarama_ara(sorgu: str, tarayici: Tarayici) -> list[Urun]:
         a = max(linkler, key=lambda x: len(x.get_text(strip=True)))
         baslik = re.split(r"\s*\d[\d\.,]*\s*TL", a.get_text(" ", strip=True))[0].strip()
         fiyat_el = kart.select_one(".product-card__price")
-        fiyat = fiyat_ayikla(
+        fiyat_metni = (
             fiyat_el.get_text(" ", strip=True)
             if fiyat_el
             else kart.get_text(" ", strip=True)
         )
+        fiyat = _sepette_fiyat(fiyat_metni) or fiyat_ayikla(fiyat_metni)
         if not baslik or not fiyat:
             continue
         urunler.append(

@@ -4,11 +4,21 @@ Telegram bildirimleri ve mesaj biçimlendirme.
 from __future__ import annotations
 
 import html
-from datetime import datetime
+import random
+import time
+from datetime import datetime, timezone
 
 import requests
 
-from ayarlar import TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, log, tl_formatla
+from ayarlar import (
+    ABONELER_DOSYASI,
+    TELEGRAM_BOT_TOKEN,
+    TELEGRAM_CHAT_ID,
+    VIP_KANAL_ID,
+    json_oku,
+    log,
+    tl_formatla,
+)
 from magaza_tarayici import Urun
 
 API = "https://api.telegram.org/bot{token}/{metot}"
@@ -81,6 +91,53 @@ def _tek_gonder(mesaj: str, chat_id: str | None = None, sessiz: bool = False) ->
     return False
 
 
+def aboneleri_oku() -> list[dict]:
+    veri = json_oku(ABONELER_DOSYASI, [])
+    return veri if isinstance(veri, list) else []
+
+
+def aktif_abone_idleri(simidi: datetime | None = None) -> list[str]:
+    """Süresi dolmamış abonelerin telegram_id listesi."""
+    simidi = simidi or datetime.now(timezone.utc)
+    idler: list[str] = []
+    for abone in aboneleri_oku():
+        if not isinstance(abone, dict):
+            continue
+        try:
+            bitis = datetime.fromisoformat(str(abone.get("bitis") or ""))
+        except ValueError:
+            continue
+        if bitis.tzinfo is None:
+            bitis = bitis.replace(tzinfo=timezone.utc)
+        telegram_id = str(abone.get("telegram_id") or "").strip()
+        if telegram_id and bitis > simidi:
+            idler.append(telegram_id)
+    return idler
+
+
+def abonelere_gonder(mesaj: str) -> bool:
+    """
+    Fırsat kartını admin + VIP kanal + tüm aktif abonelere gönderir.
+    Alıcılar arası 1,5-2 sn bekleme flood korumasını sağlar.
+    En az bir gönderim başarılıysa True döner.
+    """
+    alicilar: list[str] = []
+    for hedef in [TELEGRAM_CHAT_ID, VIP_KANAL_ID, *aktif_abone_idleri()]:
+        hedef = str(hedef or "").strip()
+        if hedef and hedef not in alicilar:
+            alicilar.append(hedef)
+    if not alicilar:
+        log("UYARI: Bildirim alıcısı yok (chat/abone tanımlı değil).")
+        return False
+    sonuc = False
+    for sira, hedef in enumerate(alicilar):
+        if _tek_gonder(mesaj, chat_id=hedef):
+            sonuc = True
+        if sira < len(alicilar) - 1:
+            time.sleep(random.uniform(1.5, 2.0))
+    return sonuc
+
+
 def indirim_mesaji(
     urun: Urun,
     eski: float | None,
@@ -88,7 +145,31 @@ def indirim_mesaji(
     hedef: bool = False,
     yeni_dip: bool = False,
     yuksek: bool = False,
+    piyasa_ort: float = 0.0,
 ) -> str:
+    # B2B telefoncu kartı: piyasa ortalaması biliniyorsa ticari format.
+    if piyasa_ort and piyasa_ort > urun.fiyat:
+        kar = piyasa_ort - urun.fiyat
+        avantaj = kar / piyasa_ort * 100.0
+        garanti = urun.garanti or "Garanti Belirsiz"
+        oran_metni = f"{avantaj:.1f}".replace(".", ",")
+        satirlar = []
+        if yuksek:
+            satirlar.append("🚨🚨 <b>YÜKSEK İNDİRİM ALARMI!</b> 🚨🚨")
+        satirlar += [
+            "📱 <b>TELEFONCU AL-SAT FIRSATI!</b>",
+            "",
+            f"🏷️ <b>Model:</b> {_kacis(urun.baslik[:140])} ({_kacis(garanti)})",
+            f"💵 <b>Yakalanan Dip Fiyat:</b> {tl_formatla(urun.fiyat)}",
+            f"📊 <b>Piyasa Ortalaması:</b> {tl_formatla(piyasa_ort)}",
+            f"💰 <b>Tahmini Al-Sat Kârı:</b> +{tl_formatla(kar)} (%{oran_metni} Avantaj)",
+            f"🏪 <b>Mağaza:</b> {_kacis(urun.magaza or urun.site)}",
+            "",
+            f'🔗 <a href="{_kacis(urun.link)}"><b>Hızlı Alım Linki</b></a>',
+            f"🕒 {datetime.now().strftime('%d.%m.%Y %H:%M')}",
+        ]
+        return "\n".join(satirlar)
+
     if yuksek:
         baslik = "🚨🚨 <b>YÜKSEK İNDİRİM ALARMI!</b> 🚨🚨"
     elif hedef:
@@ -98,10 +179,15 @@ def indirim_mesaji(
     else:
         baslik = "🔥 <b>GERÇEK İNDİRİM!</b>"
 
+    garanti_eki = (
+        f" ({_kacis(urun.garanti)})"
+        if urun.garanti and urun.garanti != "Garanti Belirsiz"
+        else ""
+    )
     satirlar = [
         baslik,
         "",
-        f"📦 <b>{_kacis(urun.baslik[:180])}</b>",
+        f"📦 <b>{_kacis(urun.baslik[:180])}</b>{garanti_eki}",
     ]
     if yuksek:
         satirlar.append("⚡ <b>Büyük düşüş — stok bitmeden bak!</b>")

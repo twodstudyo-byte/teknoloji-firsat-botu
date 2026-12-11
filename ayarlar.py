@@ -25,6 +25,7 @@ load_dotenv(ENV_DOSYASI, override=True)
 TAKIP_DOSYASI = BASE_DIR / "takip_listesi.json"
 GECMIS_DOSYASI = BASE_DIR / "fiyat_gecmisi.json"
 TREND_DURUM_DOSYASI = BASE_DIR / "trend_durumu.json"
+ABONELER_DOSYASI = BASE_DIR / "aboneler.json"
 
 
 def _metin(ad: str, varsayilan: str = "") -> str:
@@ -82,6 +83,15 @@ YUKSEK_INDIRIM_ORANI = _sayi("YUKSEK_INDIRIM_ORANI", 20.0)
 # İlk kez görülen ürün: aktif indirimliyse veya kategori ortalaması
 # altındaki en ucuz fiyatsa ikinci düşüşü beklemeden tekli kart gider.
 ILK_GORULEN_BILDIRIM = int(_sayi("ILK_GORULEN_BILDIRIM", 1)) == 1
+
+# --- B2B Telefoncu Al-Sat radarı ---
+# Piyasa ortalamasının en az bu yüzde altında olma şartı.
+B2B_MIN_AVANTAJ_ORANI = _sayi("B2B_MIN_AVANTAJ_ORANI", 10.0)
+# Ya da en az bu net TL kâr şartı (ikisi de olmasa kart gönderilmez).
+B2B_MIN_KAR_TL = _sayi("B2B_MIN_KAR_TL", 1500.0)
+# VIP kanal/grup sohbet kimliği; fırsat kartları abonelerle birlikte
+# bu kanala da gönderilir (boşsa yalnızca aboneler + admin).
+VIP_KANAL_ID = _metin("VIP_KANAL_ID")
 
 # --- Canlı akış (tekli mesajlar, sürekli döngü) ---
 # Tam turlar arası bekleme (saniye).

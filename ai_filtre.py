@@ -24,6 +24,8 @@ SUPHELI_KELIMELER = [
     "yenilenmiş", "yenilenmis", "refurbished", "renewed",
     "outlet", "ikinci el", "2. el", "2.el", "second hand",
     "replika", "replica", "imitasyon", "çakma", "cakma",
+    "yurt dışı", "yurt disi", "yurtdisi", "yurt dışından", "global versiyon",
+    "global version", "china version", "cin versiyon",
     "uyumlu", "uyumludur", "compatible",
     "yan sanayi", "muadil", "eşdeğer", "esdeger",
     "yedek parça", "yedek parca", "tamir", "tamirli", "arızalı", "arizali",
@@ -44,6 +46,40 @@ SUPHELI_KELIMELER = [
 def supheli_mi(baslik: str) -> bool:
     metin = " " + re.sub(r"\s+", " ", (baslik or "").lower()) + " "
     return any(kelime in metin for kelime in SUPHELI_KELIMELER)
+
+
+GARANTI_TR = "✅ TR Distribütör Garantili (Sıfır)"
+GARANTI_ITHALATCI = "⚠️ İthalatçı Garantili"
+GARANTI_BELIRSIZ = "Garanti Belirsiz"
+
+_GARANTI_KODLARI = {
+    "TR": GARANTI_TR,
+    "DISTRIBUTOR": GARANTI_TR,
+    "DISTRIBÜTÖR": GARANTI_TR,
+    "ITHALATCI": GARANTI_ITHALATCI,
+    "ITHALATÇI": GARANTI_ITHALATCI,
+    "BELIRSIZ": GARANTI_BELIRSIZ,
+}
+
+
+def garanti_tahmini(baslik: str) -> str:
+    """Başlıktaki garanti ipuçlarından rozet üretir (AI yokken yedek)."""
+    metin = (baslik or "").casefold()
+    if "ithalat" in metin:
+        return GARANTI_ITHALATCI
+    if any(
+        ifade in metin
+        for ifade in (
+            "türkiye garantili",
+            "turkiye garantili",
+            "apple türkiye",
+            "distribütör garantili",
+            "distributor garantili",
+            "resmi distribütör",
+        )
+    ):
+        return GARANTI_TR
+    return GARANTI_BELIRSIZ
 
 
 # Bilinen ürünlerin sıfır/kapalı kutu piyasa tabanı. AI kapalıyken de
@@ -125,6 +161,8 @@ def ai_ile_filtrele(sorgu: str, adaylar: list[Urun]) -> tuple[list[Urun], str]:
     yerel = _yerel_filtre(adaylar, sorgu)
     if not yerel:
         return [], "yerel filtre: uygun aday yok"
+    for _u in yerel:
+        _u.garanti = garanti_tahmini(_u.baslik)
 
     if not GROQ_API_KEY:
         return yerel, "Groq anahtarı yok; yerel filtre kullanıldı"
@@ -155,13 +193,18 @@ def ai_ile_filtrele(sorgu: str, adaylar: list[Urun]) -> tuple[list[Urun], str]:
         "için 2.000 TL, PlayStation 5 için 1.000 TL) çakma, taklit veya "
         "aldatıcıdır; onaylama\n"
         "- Kılıf, ekran koruyucu, boş kutu, teşhir, yenilenmiş, outlet, "
-        "ikinci el, replika, uyumlu/yan sanayi, yedek parça, oyuncak veya "
-        "maket DEĞİL\n"
+        "ikinci el, replika, yurt dışı, uyumlu/yan sanayi, yedek parça, "
+        "oyuncak veya maket DEĞİL\n"
         "- Başlık ile fiyat tutarlı (bariz sahte/aldatıcı ilan değil)\n\n"
+        "Onayladığın her aday için garanti durumunu da belirle:\n"
+        "- Başlıkta 'Türkiye Garantili' / distribütör ibaresi varsa kod: TR\n"
+        "- Başlıkta 'İthalatçı Garantili' ibaresi varsa kod: ITHALATCI\n"
+        "- İkisi de belli değilse kod: BELIRSIZ\n\n"
         "Adaylar (JSON):\n"
         + json.dumps(liste, ensure_ascii=False)
         + "\n\nYanıtı SADECE şu JSON biçiminde ver, başka hiçbir şey yazma:\n"
-        '{"onaylanan":[0,2],"en_iyi":0,"gerekce":"kısa açıklama"}\n'
+        '{"onaylanan":[0,2],"en_iyi":0,"garanti":{"0":"TR","2":"ITHALATCI"},'
+        '"gerekce":"kısa açıklama"}\n'
         "onaylanan boş olabilir. en_iyi, onaylananların en ucuzuna en uygun "
         "olanın indeksidir."
     )
@@ -231,6 +274,9 @@ def ai_ile_filtrele(sorgu: str, adaylar: list[Urun]) -> tuple[list[Urun], str]:
         indeksler = veri.get("onaylanan") or []
         if isinstance(indeksler, int):
             indeksler = [indeksler]
+        garanti_veri = veri.get("garanti") or {}
+        if not isinstance(garanti_veri, dict):
+            garanti_veri = {}
         secilen: list[Urun] = []
         for i in indeksler:
             try:
@@ -241,6 +287,8 @@ def ai_ile_filtrele(sorgu: str, adaylar: list[Urun]) -> tuple[list[Urun], str]:
                 urun = adaylar[i]
                 # AI onaylasa bile yerel yasaklı kelime filtresi son sözü söyler.
                 if not supheli_mi(urun.baslik) and urun not in secilen:
+                    kod = str(garanti_veri.get(str(i)) or garanti_veri.get(i) or "").upper()
+                    urun.garanti = _GARANTI_KODLARI.get(kod) or garanti_tahmini(urun.baslik)
                     secilen.append(urun)
 
         if not secilen:
