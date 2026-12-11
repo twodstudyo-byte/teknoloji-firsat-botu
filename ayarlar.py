@@ -79,6 +79,9 @@ TREND_TELEFON_GUNLUK_EKLEME = int(_sayi("TREND_TELEFON_GUNLUK_EKLEME", 3))
 TREND_TELEFON_MAKS_TAKIP = int(_sayi("TREND_TELEFON_MAKS_TAKIP", 12))
 # Bu yüzde ve üzeri düşüş "yüksek indirim" sayılır; özel alarm kartı gider.
 YUKSEK_INDIRIM_ORANI = _sayi("YUKSEK_INDIRIM_ORANI", 20.0)
+# İlk kez görülen ürün: aktif indirimliyse veya kategori ortalaması
+# altındaki en ucuz fiyatsa ikinci düşüşü beklemeden tekli kart gider.
+ILK_GORULEN_BILDIRIM = int(_sayi("ILK_GORULEN_BILDIRIM", 1)) == 1
 
 # --- Canlı akış (tekli mesajlar, sürekli döngü) ---
 # Tam turlar arası bekleme (saniye).

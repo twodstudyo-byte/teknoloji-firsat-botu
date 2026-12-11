@@ -239,8 +239,13 @@ class Tarayici:
             headless=True,
             args=[
                 "--disable-blink-features=AutomationControlled",
+                "--disable-infobars",
+                "--no-first-run",
+                "--no-default-browser-check",
                 "--no-sandbox",
                 "--disable-dev-shm-usage",
+                "--window-size=1366,900",
+                "--lang=tr-TR",
             ],
         )
         self._ctx = self._browser.new_context(
@@ -252,6 +257,16 @@ class Tarayici:
                 "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.7",
                 "DNT": "1",
             },
+        )
+        # Bot tespitini zayıflat: webdriver izini gizle, dil listesini
+        # gerçek bir tr-TR Chrome ile tutarlı yap. Bulut IP'lerinden
+        # gelen Akakçe/Epey isteklerinde 403'ü azaltmaya yardımcı olur.
+        self._ctx.add_init_script(
+            """
+            Object.defineProperty(navigator, 'webdriver', {get: () => undefined});
+            Object.defineProperty(navigator, 'languages', {get: () => ['tr-TR', 'tr', 'en-US', 'en']});
+            Object.defineProperty(navigator, 'plugins', {get: () => [1, 2, 3, 4, 5]});
+            """
         )
         self._ctx.set_default_timeout(45_000)
 
@@ -341,12 +356,43 @@ def istek(url: str, deneme: int = 2) -> str:
     raise RuntimeError(f"İstek başarısız: {url} ({son_hata})")
 
 
+def _html_al(
+    url: str,
+    tarayici: Tarayici | None = None,
+    bekle: int = 3500,
+    secici: str | None = None,
+) -> str:
+    """
+    Önce hafif HTTP dener; 403/blok gelirse Playwright tarayıcısıyla
+    aynı adresi tekrar çeker. Bulut IP'lerinde Akakçe'nin HTTP 403
+    vermesi bu yedek sayesinde taramayı düşürmez.
+    """
+    try:
+        return istek(url)
+    except Exception:
+        if tarayici is not None:
+            html, durum, _baslik = tarayici.html(url, bekle=bekle, secici=secici)
+            if durum and durum >= 400:
+                raise RuntimeError(f"Tarayıcıyla da alınamadı: HTTP {durum} {url}")
+            return html
+        with Tarayici() as gecici:
+            html, durum, _baslik = gecici.html(url, bekle=bekle, secici=secici)
+            if durum and durum >= 400:
+                raise RuntimeError(f"Tarayıcıyla da alınamadı: HTTP {durum} {url}")
+            return html
+
+
 # ---------------------------------------------------------------------------
 # Akakçe
 # ---------------------------------------------------------------------------
 
 def akakce_ara(sorgu: str, tarayici: Tarayici | None = None) -> list[Urun]:
-    html = istek("https://www.akakce.com/arama/?q=" + quote_plus(sorgu))
+    html = _html_al(
+        "https://www.akakce.com/arama/?q=" + quote_plus(sorgu),
+        tarayici,
+        bekle=4000,
+        secici="h3.pn_v8",
+    )
     soup = BeautifulSoup(html, "html.parser")
     urunler: list[Urun] = []
     for li in soup.find_all("li"):
@@ -372,9 +418,9 @@ def akakce_ara(sorgu: str, tarayici: Tarayici | None = None) -> list[Urun]:
     return _tekille(urunler)[:SITE_BASINA_ADAY]
 
 
-def akakce_detay(url: str) -> Urun:
+def akakce_detay(url: str, tarayici: Tarayici | None = None) -> Urun:
     """Ürün sayfasındaki JSON-LD'den en düşük teklifin mağaza ve linkini alır."""
-    html = istek(url)
+    html = _html_al(url, tarayici, bekle=4000)
     soup = BeautifulSoup(html, "html.parser")
 
     veri = jsonld_product(soup)
@@ -826,6 +872,151 @@ def itopya_urun(url: str) -> Urun:
 
 
 # ---------------------------------------------------------------------------
+# Epey, N11, Pazarama (yedek/paralel kaynaklar)
+# ---------------------------------------------------------------------------
+
+def epey_ara(sorgu: str, tarayici: Tarayici) -> list[Urun]:
+    """Epey arama sonuçları (Cloudflare nedeniyle yalnızca tarayıcıyla)."""
+    html, durum, _baslik = tarayici.html(
+        "https://www.epey.com/ara/?ara=" + quote_plus(sorgu),
+        bekle=4500,
+        secici="a.cell",
+    )
+    if durum == 403:
+        raise RuntimeError("Epey Cloudflare koruması (403)")
+    if durum >= 400:
+        raise RuntimeError(f"Epey HTTP {durum}")
+
+    soup = BeautifulSoup(html, "html.parser")
+    urunler: list[Urun] = []
+    for a in soup.select("a.cell"):
+        href = a.get("href") or ""
+        metin = a.get_text(" ", strip=True)
+        fiyat = fiyat_ayikla(metin)
+        if not fiyat or not href:
+            continue
+        baslik = re.sub(r"\s*\d[\d\.,]*\s*TL.*$", "", metin).strip()
+        baslik = re.sub(r"^Kategori Dışı Ürün\s+", "", baslik)
+        if not baslik:
+            continue
+        site_esles = re.search(r"(\d+)\s+site", metin)
+        magaza = f"Epey ({site_esles.group(1)} site)" if site_esles else "Epey"
+        urunler.append(
+            Urun("Epey", baslik, fiyat, urljoin("https://www.epey.com", href), magaza)
+        )
+    return _tekille(urunler)[:SITE_BASINA_ADAY]
+
+
+def n11_ara(sorgu: str, tarayici: Tarayici) -> list[Urun]:
+    html = _html_al(
+        "https://www.n11.com/arama?q=" + quote_plus(sorgu),
+        tarayici,
+        bekle=4000,
+        secici="a.product-item",
+    )
+    soup = BeautifulSoup(html, "html.parser")
+    urunler: list[Urun] = []
+    for kart in soup.select("a.product-item"):
+        href = kart.get("href") or ""
+        # Başlık görsel kapsayıcısının title özniteliğinde taşınıyor
+        # (bazı kartlarda img alt="SQUARE" gibi yer tutucu olabiliyor).
+        baslik = ""
+        for el in kart.select("[title]"):
+            aday = (el.get("title") or "").strip()
+            if len(aday) > 20:
+                baslik = aday
+                break
+        if not baslik:
+            img = kart.select_one("img.listing-items-image, img[alt]")
+            alt = (img.get("alt") or "").strip() if img else ""
+            if len(alt) > 20 and alt.upper() != "SQUARE":
+                baslik = alt
+        baslik_el = kart.select_one("h3, .productName, .prodnm")
+        if not baslik and baslik_el:
+            baslik = baslik_el.get_text(" ", strip=True)
+        if not baslik:
+            alan = kart.select_one(".product-text-area")
+            if not alan:
+                continue
+            baslik = re.split(r"\s+\(\d+\)\s+", alan.get_text(" ", strip=True))[0].strip()
+        fiyat_el = kart.select_one(".priceInfo, .newPrice, ins")
+        fiyat = fiyat_ayikla(
+            fiyat_el.get_text(" ", strip=True) if fiyat_el else kart.get_text(" ", strip=True)
+        )
+        if not baslik or not fiyat or not href:
+            continue
+        satici_el = kart.select_one(".seller, .storeName")
+        magaza = satici_el.get_text(" ", strip=True) if satici_el else "n11"
+        urunler.append(
+            Urun("N11", baslik, fiyat, urljoin("https://www.n11.com", href), magaza)
+        )
+    return _tekille(urunler)[:SITE_BASINA_ADAY]
+
+
+def pazarama_ara(sorgu: str, tarayici: Tarayici) -> list[Urun]:
+    html = _html_al(
+        "https://www.pazarama.com/arama?q=" + quote_plus(sorgu),
+        tarayici,
+        bekle=4500,
+        secici=".product-card",
+    )
+    soup = BeautifulSoup(html, "html.parser")
+    urunler: list[Urun] = []
+    for kart in soup.select(".product-card"):
+        linkler = [a for a in kart.select("a[href]") if a.get_text(strip=True)]
+        if not linkler:
+            continue
+        a = max(linkler, key=lambda x: len(x.get_text(strip=True)))
+        baslik = re.split(r"\s*\d[\d\.,]*\s*TL", a.get_text(" ", strip=True))[0].strip()
+        fiyat_el = kart.select_one(".product-card__price")
+        fiyat = fiyat_ayikla(
+            fiyat_el.get_text(" ", strip=True)
+            if fiyat_el
+            else kart.get_text(" ", strip=True)
+        )
+        if not baslik or not fiyat:
+            continue
+        urunler.append(
+            Urun(
+                "Pazarama",
+                baslik,
+                fiyat,
+                urljoin("https://www.pazarama.com", a.get("href", "")),
+                "Pazarama",
+            )
+        )
+    return _tekille(urunler)[:SITE_BASINA_ADAY]
+
+
+def _sayfadan_urun(url: str, site: str, tarayici: Tarayici | None = None) -> Urun:
+    """Ürün sayfasından: önce JSON-LD, olmazsa h1 + ilk TL fiyatı."""
+    html = _html_al(url, tarayici, bekle=4000)
+    soup = BeautifulSoup(html, "html.parser")
+    veri = jsonld_product(soup)
+    if veri:
+        urun = jsonld_den_urun(url, veri, site, site)
+        if urun and urun.fiyat > 0:
+            return urun
+    baslik_el = soup.select_one("h1")
+    fiyat = fiyat_ayikla(soup.get_text(" ", strip=True)[:5000])
+    if not baslik_el or not fiyat:
+        raise RuntimeError(f"{site} ürün fiyatı bulunamadı")
+    return Urun(site, baslik_el.get_text(" ", strip=True), fiyat, url, site)
+
+
+def epey_urun(url: str, tarayici: Tarayici | None = None) -> Urun:
+    return _sayfadan_urun(url, "Epey", tarayici)
+
+
+def n11_urun(url: str, tarayici: Tarayici | None = None) -> Urun:
+    return _sayfadan_urun(url, "N11", tarayici)
+
+
+def pazarama_urun(url: str, tarayici: Tarayici | None = None) -> Urun:
+    return _sayfadan_urun(url, "Pazarama", tarayici)
+
+
+# ---------------------------------------------------------------------------
 # Doğrudan URL yönlendirici
 # ---------------------------------------------------------------------------
 
@@ -843,6 +1034,12 @@ def url_tara(url: str, tarayici: Tarayici | None = None) -> Urun:
         return cimri_urun(url, tarayici)
     if "itopya.com" in host:
         return itopya_urun(url)
+    if "epey.com" in host:
+        return epey_urun(url, tarayici)
+    if "n11.com" in host:
+        return n11_urun(url, tarayici)
+    if "pazarama.com" in host:
+        return pazarama_urun(url, tarayici)
 
     # Bilinmeyen mağaza: JSON-LD, olmazsa h1 + ilk TL fiyatı.
     html = istek(url)
@@ -871,6 +1068,9 @@ ARAMA_FONKSIYONLARI = [
     ("Hepsiburada", hepsiburada_ara),
     ("Cimri", cimri_ara),
     ("İtopya", itopya_ara),
+    ("Epey", epey_ara),
+    ("N11", n11_ara),
+    ("Pazarama", pazarama_ara),
 ]
 
 _TR_HARF = str.maketrans("çğıöşüâîû", "cgiosuaiu")

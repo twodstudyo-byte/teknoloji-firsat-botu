@@ -70,6 +70,7 @@ def yardim_metni() -> str:
         "• <code>/trend</code> — Türkiye'de trend olan ürünleri göster / takibe al\n"
         "• <code>/sil 2</code> — listeden 2 numaralı ürünü çıkar\n"
         "• <code>/tara</code> — beklemeden hemen tara (fırsatlar tek tek gelir)\n"
+        "• <code>/sifirla</code> — bot hafızasını sıfırla ve tüm listeyi baştan tara\n"
         "• <code>/durum</code> — bot ve canlı akış durumu\n\n"
         "📬 Bulunan her fırsat, liste beklemeden <b>tek tek</b> mesaj olarak gelir "
         "(aynı ürün aynı fiyattan tekrar atılmaz).\n\n"
@@ -340,6 +341,39 @@ def komut_durdur() -> str:
     return "⏸️ Canlı akış zaten durgun.\nBaşlatmak için: <code>/baslat</code>"
 
 
+def komut_sifirla() -> str:
+    """
+    Yalnızca yetkili sohbetten kabul edilir (ana döngü chat kontrolü yapar).
+    Fiyat geçmişi ve trend durumu sıfırlanır; takip listesi korunur.
+    Sıfırlama ve taze tarama kilit alındıktan sonra yapılır; böylece
+    sürmekte olan turun kayıtları sıfırlamanın üstüne yazılamaz.
+    """
+
+    def isi_yap() -> None:
+        TARAMA_KILIDI.acquire()
+        try:
+            json_yaz(GECMIS_DOSYASI, {"son_guncelleme": None, "urunler": {}})
+            json_yaz(
+                TREND_DURUM_DOSYASI,
+                {
+                    "son_guncelleme": None,
+                    "eklenenler": {},
+                    "telefon_eklenenler": {},
+                    "son_telefon_kontrol": None,
+                },
+            )
+            log("Bot hafızası sıfırlandı; tüm liste sıfırdan taranıyor.")
+            tara_ve_bildir(bildir=True)
+        except Exception as hata:
+            log(f"Sıfırlama/tarama hatası: {hata}")
+            telegram_gonder(f"❌ Sıfırlama sonrası taramada hata: {_kacis(str(hata)[:300])}")
+        finally:
+            TARAMA_KILIDI.release()
+
+    threading.Thread(target=isi_yap, daemon=True, name="sifirla-tarama").start()
+    return "♻️ Bot hafızası sıfırlandı! Tüm liste sıfırdan taranıyor..."
+
+
 def komut_tara() -> str:
     if not TARAMA_KILIDI.acquire(blocking=False):
         return "⏳ Zaten bir tarama sürüyor. Bitince /liste ile sonuçları görebilirsin."
@@ -422,6 +456,8 @@ def komutu_isle(metin: str) -> str | None:
         return komut_sil(kalan)
     if komut == "/tara":
         return komut_tara()
+    if komut == "/sifirla":
+        return komut_sifirla()
     if komut == "/durum":
         return komut_durum()
     if komut:
@@ -455,6 +491,7 @@ def _komutlari_kur() -> None:
         {"command": "trend", "description": "Türkiye'de trend ürünleri göster"},
         {"command": "sil", "description": "Listeden ürün çıkar"},
         {"command": "tara", "description": "Hemen tara"},
+        {"command": "sifirla", "description": "Bot hafızasını sıfırla ve baştan tara"},
         {"command": "durum", "description": "Bot durumunu göster"},
         {"command": "yardim", "description": "Yardım"},
     ]

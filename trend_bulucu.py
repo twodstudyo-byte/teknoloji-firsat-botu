@@ -545,6 +545,7 @@ def trend_takibe_al(
                     "ad": urun["ad"],
                     "kategori": urun.get("kategori", ""),
                     "kaynak": "trend",
+                    "bulunan_dusus": urun.get("dusus") or 0,
                     "hedef_fiyat": None,
                     "eklenme": datetime.now().isoformat(timespec="seconds"),
                 }
@@ -698,6 +699,7 @@ def trend_telefonlari_takibe_al(
                 "ad": aday.get("ad"),
                 "kategori": "Cep Telefonu",
                 "kaynak": "trend-telefon",
+                "bulunan_dusus": aday.get("dusus") or 0,
                 "hedef_fiyat": None,
                 "eklenme": datetime.now().isoformat(timespec="seconds"),
             }

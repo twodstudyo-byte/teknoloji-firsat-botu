@@ -28,6 +28,7 @@ from flask import Flask, Response
 
 import telegram_bot
 from ayarlar import log
+from bildirim import telegram_gonder
 
 app = Flask(__name__)
 
@@ -59,6 +60,7 @@ def main() -> None:
     bot_thread = threading.Thread(target=_bot_dongusu, daemon=True, name="telegram-bot")
     bot_thread.start()
     log(f"Render runner: HTTP sunucusu port {port} üzerinde başlıyor; bot thread'i çalışıyor.")
+    telegram_gonder("🟢 Bulut Fırsat Botu Aktif — Canlı tarama başladı!")
 
     app.run(host="0.0.0.0", port=port)
 

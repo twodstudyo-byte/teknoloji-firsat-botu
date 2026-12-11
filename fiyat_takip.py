@@ -21,7 +21,7 @@ import time
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 
-from ai_filtre import ai_ile_filtrele
+from ai_filtre import ai_ile_filtrele, supheli_mi
 from ayarlar import (
     BILDIRIM_ARASI_MAX,
     BILDIRIM_ARASI_MIN,
@@ -29,6 +29,7 @@ from ayarlar import (
     CANLI_KATEGORI_MAKS,
     CANLI_TUR_ARASI_SN,
     GECMIS_DOSYASI,
+    ILK_GORULEN_BILDIRIM,
     MIN_INDIRIM_ORANI,
     TAKIP_DOSYASI,
     TREND_MIN_DUSUS,
@@ -206,15 +207,28 @@ def _bildirim_arasi_bekle() -> None:
     time.sleep(random.uniform(BILDIRIM_ARASI_MIN, BILDIRIM_ARASI_MAX))
 
 
-def _bildirim_gonder(item: dict, urun: Urun) -> bool:
-    """Geçmişi günceller, gerekiyorsa Telegram bildirimi atar."""
+def _bildirim_gonder(
+    item: dict,
+    urun: Urun,
+    ilk_kart: bool = False,
+    ilk_oran: float | None = None,
+    ilk_eski: float | None = None,
+    ilk_yuksek: bool = False,
+) -> bool:
+    """
+    Geçmişi günceller, gerekiyorsa Telegram bildirimi atar.
+
+    ilk_kart: ürün ilk kez görülüyor ve aktif indirimli ya da kategori
+    ortalaması altında en ucuz fiyat; ikinci taramadaki düşüşü
+    beklemeden anında tekli kart gönderilir (aynı fiyat tekrarlanmaz).
+    """
     # Yüksek indirim istisnası için son bildirilen fiyatı önce sakla.
     onceki_kayit = fiyat_gecmisi_oku().get("urunler", {}).get(str(item["id"]), {})
     son_bildirim_fiyati = onceki_kayit.get("son_bildirim_fiyati")
 
     onceki_min, onceki_son, oran, hedef_vurdu, yeni_dip = _gecmis_kaydet(item, urun)
 
-    bildirim = hedef_vurdu or (yeni_dip and oran >= MIN_INDIRIM_ORANI)
+    bildirim = hedef_vurdu or (yeni_dip and oran >= MIN_INDIRIM_ORANI) or ilk_kart
     if not bildirim:
         log(f"  ✓ Güncel: {tl_formatla(urun.fiyat)} (bildirim eşiği aşılmadı)")
         return False
@@ -228,7 +242,14 @@ def _bildirim_gonder(item: dict, urun: Urun) -> bool:
 
     # Yüksek indirim: özel alarm kartı; soğuma süresi, fiyat son
     # bildirilenden daha da düştüyse bu kart için uygulanmaz.
-    yuksek = bool(oran and oran >= YUKSEK_INDIRIM_ORANI)
+    # Ortalamaya göre oran, gerçek düşüş gibi alarm üretmez.
+    yuksek = bool(oran and oran >= YUKSEK_INDIRIM_ORANI) or ilk_yuksek
+
+    if ilk_kart:
+        if eski is None and ilk_eski:
+            eski = ilk_eski
+        if not oran and ilk_oran:
+            oran = ilk_oran
     daha_da_dustu = (
         son_bildirim_fiyati is None or urun.fiyat < float(son_bildirim_fiyati)
     )
@@ -312,7 +333,11 @@ def _kategori_urun_gonder(item: dict, aday: dict, bildir: bool = True) -> bool:
             oran = (eski - urun.fiyat) / eski * 100.0 if eski else dusus
         # Aksi halde: aynı ürün, aynı/daha yüksek fiyat -> mesaj yok.
     else:
-        if dusus >= TREND_MIN_DUSUS or item.get("tip") == "indirim_sayfasi":
+        if (
+            dusus >= TREND_MIN_DUSUS
+            or item.get("tip") == "indirim_sayfasi"
+            or aday.get("kaynak") == "yedek_kaynak"
+        ):
             gonder = True
             if 0 < dusus < 100:
                 eski = urun.fiyat / (1.0 - dusus / 100.0)
@@ -413,6 +438,8 @@ def tara_ve_bildir(
                 try:
                     # --- Kategori / fırsat sayfası öğeleri: her fırsat tekli kart ---
                     if item.get("tip") in ("kategori", "indirim_sayfasi"):
+                        firsatlar: list[dict] = []
+                        hata_notu = ""
                         try:
                             if item.get("tip") == "kategori":
                                 firsatlar = kategori_firsatlari(item, maks=kategori_maks)
@@ -421,19 +448,64 @@ def tara_ve_bildir(
                                     item, maks=kategori_maks, tarayici=tarayici
                                 )
                         except Exception as hata:
-                            kisa = str(hata)[:150]
-                            log(f"  ↳ {gorunen_ad}: atlandı ({kisa})")
-                            sonuclar.append(
-                                {"id": item.get("id"), "ad": gorunen_ad, "hata": kisa}
-                            )
-                            continue
+                            hata_notu = str(hata)[:150]
+                            if item.get("tip") != "kategori":
+                                log(f"  ↳ {gorunen_ad}: atlandı ({hata_notu})")
+                                sonuclar.append(
+                                    {"id": item.get("id"), "ad": gorunen_ad, "hata": hata_notu}
+                                )
+                                continue
+                            log(f"  ↳ {gorunen_ad}: ana kaynak hatası ({hata_notu}); yedek kaynaklar deneniyor")
+
+                        # Akakçe engeli/boş sonucu kategoriyi boş bırakmaz:
+                        # tüm mağaza kaynaklarında kategori adıyla arayıp
+                        # en ucuz gerçek ürünleri tekli kart olarak akıtır.
+                        if not firsatlar and item.get("tip") == "kategori":
+                            log(f"  ↳ {gorunen_ad}: yedek kaynaklarda taranıyor")
+                            try:
+                                yedekler, _yedek_hatalar = adaylari_topla(
+                                    {"deger": str(gorunen_ad), "tip": "kelime"}, tarayici
+                                )
+                            except Exception:
+                                yedekler = []
+                            filtreler = [
+                                str(f).casefold()
+                                for f in (item.get("filtre_kelimeler") or [])
+                            ]
+                            uygun = [
+                                u
+                                for u in yedekler
+                                if sorguya_uygun(u.baslik, str(gorunen_ad))
+                                and not supheli_mi(u.baslik)
+                                and (
+                                    not filtreler
+                                    or any(f in u.baslik.casefold() for f in filtreler)
+                                )
+                            ]
+                            uygun.sort(key=lambda u: u.fiyat)
+                            firsatlar = [
+                                {
+                                    "ad": u.baslik,
+                                    "link": u.link,
+                                    "fiyat": u.fiyat,
+                                    "dusus": 0,
+                                    "kategori": str(gorunen_ad),
+                                    "site": u.site,
+                                    "magaza": u.magaza,
+                                    "kaynak": "yedek_kaynak",
+                                }
+                                for u in uygun[:kategori_maks]
+                            ]
+                            if firsatlar:
+                                log(f"  ↳ {gorunen_ad}: yedekten {len(firsatlar)} ürün bulundu")
+
                         if not firsatlar:
-                            log(f"  ↳ {gorunen_ad}: düşüş eşiği üstü fırsat yok")
+                            log(f"  ↳ {gorunen_ad}: fırsat yok ({hata_notu or 'düşüş eşiği altı'})")
                             sonuclar.append(
                                 {
                                     "id": item.get("id"),
                                     "ad": gorunen_ad,
-                                    "hata": "Fırsat bulunamadı (düşüş eşiği altı)",
+                                    "hata": hata_notu or "Fırsat bulunamadı (düşüş eşiği altı)",
                                 }
                             )
                             continue
@@ -499,7 +571,62 @@ def tara_ve_bildir(
                     if detay_notu:
                         log(f"    {detay_notu}")
 
-                    bagli = _bildirim_gonder(item, secili) if bildir else False
+                    # İlk görülen ürün kartı: ikinci taramadaki düşüşü
+                    # bekleme; aktif indirimliyse ya da kategori
+                    # ortalamasının altında en ucuz fiyatsa anında gönder.
+                    ilk_kart = False
+                    ilk_oran: float | None = None
+                    ilk_eski: float | None = None
+                    ilk_yuksek = False
+                    if bildir and ILK_GORULEN_BILDIRIM:
+                        onceki_kayit = (
+                            fiyat_gecmisi_oku()
+                            .get("urunler", {})
+                            .get(str(item.get("id")))
+                        )
+                        ilk_gorulme = (
+                            not onceki_kayit
+                            or onceki_kayit.get("sorgu") != item.get("deger")
+                        )
+                        if ilk_gorulme:
+                            fiyatlar = [u.fiyat for u in onayli if u.fiyat]
+                            ortalama = (
+                                sum(fiyatlar) / len(fiyatlar) if fiyatlar else 0.0
+                            )
+                            ortalama_alti = (
+                                len(fiyatlar) >= 2
+                                and ortalama > 0
+                                and secili.fiyat < ortalama
+                            )
+                            bulunan_dusus = float(item.get("bulunan_dusus") or 0)
+                            aktif_indirim = bulunan_dusus >= TREND_MIN_DUSUS
+                            if ortalama_alti or aktif_indirim:
+                                ilk_kart = True
+                                if aktif_indirim:
+                                    ilk_oran = bulunan_dusus
+                                    if 0 < bulunan_dusus < 100:
+                                        ilk_eski = secili.fiyat / (
+                                            1.0 - bulunan_dusus / 100.0
+                                        )
+                                    ilk_yuksek = (
+                                        bulunan_dusus >= YUKSEK_INDIRIM_ORANI
+                                    )
+                                elif ortalama > 0:
+                                    ilk_oran = (
+                                        (ortalama - secili.fiyat) / ortalama * 100.0
+                                    )
+                    bagli = (
+                        _bildirim_gonder(
+                            item,
+                            secili,
+                            ilk_kart=ilk_kart,
+                            ilk_oran=ilk_oran,
+                            ilk_eski=ilk_eski,
+                            ilk_yuksek=ilk_yuksek,
+                        )
+                        if bildir
+                        else False
+                    )
                     if not bildir:
                         _gecmis_kaydet(item, secili)
                         log("  (test/bildirimsiz mod: geçmiş güncellendi, mesaj atılmadı)")
