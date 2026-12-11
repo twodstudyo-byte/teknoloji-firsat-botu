@@ -1,4 +1,4 @@
-name: Teknoloji Firsat Botu - Fiyat Takibi
+name: Kisisel Firsat Avcisi - Fiyat Takibi
 
 on:
   schedule:
@@ -10,13 +10,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: fiyat-takip
+  group: firsat-avcisi
   cancel-in-progress: false
 
 jobs:
   tara:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 20
 
     steps:
       - name: Repoyu al
@@ -33,32 +33,25 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Chromium kur
-        run: python -m playwright install --with-deps chromium
-
-      - name: Fiyatlari tara ve Telegram'a bildir
+      - name: Firsatlari tara ve Telegram'a bildir
         id: tara
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          MIN_INDIRIM_ORANI: "4"
-          BILDIRIM_SOGUMA_SAATI: "6"
-          TREND_GUNLUK_EKLEME: "6"
-          TREND_MAKS_TAKIP: "20"
-        run: python fiyat_takip.py --cron
+        run: python firsat_avcisi.py --tur
 
-      - name: Fiyat gecmisini repoya kaydet
+      - name: Gonderilen firsatlari repoya kaydet
         if: always()
         run: |
-          git config user.name "firsat-bot"
-          git config user.email "firsat-bot@users.noreply.github.com"
-          git add fiyat_gecmisi.json takip_listesi.json trend_durumu.json
+          git config user.name "firsat-avcisi"
+          git config user.email "firsat-avcisi@users.noreply.github.com"
+          git add gonderilen_firsatlar.json takip_listesi.json
           if git diff --cached --quiet; then
             echo "Degisiklik yok."
           else
-            git commit -m "fiyat gecmisi: $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git commit -m "firsat hafizasi: $(date -u +'%Y-%m-%d %H:%M UTC')"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
             git push
           fi

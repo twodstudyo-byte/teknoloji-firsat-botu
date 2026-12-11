@@ -1,139 +1,22 @@
 [
   {
-    "id": 11,
-    "tip": "url",
-    "deger": "https://www.akakce.com/cep-telefonu/en-ucuz-xiaomi-17t-pro-512-gb-mavi-fiyati,1598847550.html",
-    "ad": "Xiaomi 17T Pro 512 GB Mavi",
-    "kategori": "Cep Telefonu",
-    "kaynak": "trend",
-    "hedef_fiyat": null,
-    "eklenme": "2026-12-11T13:19:49"
-  },
-  {
-    "id": 16,
+    "id": 1,
     "tip": "kelime",
-    "deger": "iPhone 16 Pro Max",
+    "deger": "RTX 5070",
     "hedef_fiyat": null,
-    "eklenme": "2026-12-11T13:37:16"
+    "eklenme": "2026-12-11T15:40:00",
+    "son_fiyat": 63699.02,
+    "son_magaza": "Akakçe (en düşük teklif)",
+    "son_link": "https://www.akakce.com/ekran-karti/en-ucuz-gainward-rtx-5070-python-iii-oc-ne75070s19k9-gb2050t-192-bit-gddr7-12-gb-fiyati,1352470734.html"
   },
   {
-    "id": 17,
+    "id": 2,
     "tip": "kelime",
-    "deger": "iPhone 16 Pro",
+    "deger": "Samsung A57",
     "hedef_fiyat": null,
-    "eklenme": "2026-12-11T13:37:16"
-  },
-  {
-    "id": 19,
-    "tip": "kelime",
-    "deger": "iPhone 15 Pro Max",
-    "hedef_fiyat": null,
-    "eklenme": "2026-12-11T13:37:16"
-  },
-  {
-    "id": 20,
-    "tip": "kelime",
-    "deger": "iPhone 15",
-    "hedef_fiyat": null,
-    "eklenme": "2026-12-11T13:37:16"
-  },
-  {
-    "id": 21,
-    "tip": "kelime",
-    "deger": "iPhone 14",
-    "hedef_fiyat": null,
-    "eklenme": "2026-12-11T13:37:16"
-  },
-  {
-    "id": 22,
-    "tip": "kelime",
-    "deger": "iPhone 13",
-    "hedef_fiyat": null,
-    "eklenme": "2026-12-11T13:37:16"
-  },
-  {
-    "id": 25,
-    "tip": "kategori",
-    "deger": "cep-telefonu",
-    "hedef_fiyat": null,
-    "eklenme": "2026-12-11T13:43:57",
-    "ad": "Akıllı Telefonlar",
-    "kaynak": "genis_tarama"
-  },
-  {
-    "id": 32,
-    "tip": "url",
-    "deger": "https://www.akakce.com/cep-telefonu/en-ucuz-samsung-galaxy-s26-plus-fiyati,1270106267.html",
-    "ad": "Samsung Galaxy S26 Plus 256 GB",
-    "kategori": "Cep Telefonu",
-    "kaynak": "trend-telefon",
-    "hedef_fiyat": null,
-    "eklenme": "2026-12-11T13:57:06"
-  },
-  {
-    "id": 33,
-    "tip": "url",
-    "deger": "https://www.akakce.com/cep-telefonu/en-ucuz-samsung-galaxy-s25-256-gb-gumus-fiyati,917789092.html",
-    "ad": "Samsung Galaxy S25 256 GB Gümüş",
-    "kategori": "Cep Telefonu",
-    "kaynak": "trend-telefon",
-    "hedef_fiyat": null,
-    "eklenme": "2026-12-11T13:57:06"
-  },
-  {
-    "id": 34,
-    "tip": "kelime",
-    "deger": "Samsung Galaxy S23",
-    "hedef_fiyat": null,
-    "eklenme": "2026-12-11T15:33:29"
-  },
-  {
-    "id": 35,
-    "tip": "kelime",
-    "deger": "Samsung Galaxy S24 Ultra",
-    "hedef_fiyat": null,
-    "eklenme": "2026-12-11T15:33:29"
-  },
-  {
-    "id": 36,
-    "tip": "kelime",
-    "deger": "Samsung Galaxy A55",
-    "hedef_fiyat": null,
-    "eklenme": "2026-12-11T15:33:29"
-  },
-  {
-    "id": 37,
-    "tip": "kelime",
-    "deger": "Samsung Galaxy A35",
-    "hedef_fiyat": null,
-    "eklenme": "2026-12-11T15:33:29"
-  },
-  {
-    "id": 38,
-    "tip": "kelime",
-    "deger": "Xiaomi Redmi Note 13 Pro",
-    "hedef_fiyat": null,
-    "eklenme": "2026-12-11T15:33:29"
-  },
-  {
-    "id": 39,
-    "tip": "kelime",
-    "deger": "Xiaomi Redmi Note 14",
-    "hedef_fiyat": null,
-    "eklenme": "2026-12-11T15:33:29"
-  },
-  {
-    "id": 40,
-    "tip": "kelime",
-    "deger": "Xiaomi Poco X7 Pro",
-    "hedef_fiyat": null,
-    "eklenme": "2026-12-11T15:33:29"
-  },
-  {
-    "id": 41,
-    "tip": "kelime",
-    "deger": "Xiaomi Poco F6",
-    "hedef_fiyat": null,
-    "eklenme": "2026-12-11T15:33:29"
+    "eklenme": "2026-12-11T15:40:00",
+    "son_fiyat": 114.9,
+    "son_magaza": "Amazon TR",
+    "son_link": "https://www.amazon.com.tr/Coverzone-Samsung-Korumal%C4%B1-Koruyan-Silikon/dp/B0H8DZ64D8/ref=sr_1_9?dib=eyJ2IjoiMSJ9.1cLk25DB5Rdw7m2OQ1He2swI-evY3YIQqZeCPidMuFpu4jMaIdPNR2U4JDbfhpBlPQnextuC3Lo_z8q83_eI1IxEKSiUuo2hH56pnJ-meNplfH3aIpkfng1FPcs30uU-I7G-1LNnoq-6jjKKCkYtjLaLMT9bxIot-4R6WLdPRhr-YEvKONJhDmIYfeFuMEnuQkczZ0MGb7xh1qtKMO1B1esyoSpZ9pG6MqgOpu3R68ee9Yjorf8MDwgvV7OmwUxuKlOc9GpbSQUxSvJS4ujxsbbiwywIi2gxATyfhKJWIRI.Hm_XgAoArn7sCU9ZAms8n6cOoSrTsSjpuWcw7Q6QMyU&dib_tag=se&keywords=Samsung+A57&qid=1796994720&sr=8-9"
   }
 ]

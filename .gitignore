@@ -12,17 +12,14 @@ venv/
 .pytest_cache/
 .ruff_cache/
 
-# Playwright / işletim sistemi
-playwright-report/
-test-results/
+# İşletim sistemi / loglar
 *.log
 *.err
 logs/
 .DS_Store
 Thumbs.db
 
-# NOT: takip_listesi.json ve fiyat_gecmisi.json BİLİNÇLİ OLARAK
-# ignore edilmez. Fiyat geçmişi GitHub Actions tarafından repoya
-# kaydedileceği için bu dosyalar sürüm kontrolünde kalmalıdır.
+# NOT: takip_listesi.json ve gonderilen_firsatlar.json BİLİNÇLİ OLARAK
+# ignore edilmez. GitHub Actions bu dosyaları repoya geri kaydeder.
 !takip_listesi.json
-!fiyat_gecmisi.json
+!gonderilen_firsatlar.json
