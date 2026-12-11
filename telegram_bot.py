@@ -1,0 +1,608 @@
+"""
+Telegram uzaktan kumanda botu.
+
+Sadece TELEGRAM_CHAT_ID ile eşleşen sohbetten gelen komutları kabul eder:
+    /baslat                    canlı geniş tarama akışını başlat (7/24)
+    /durdur                    canlı akışı duraklat
+    /ekle <link, ürün adı veya kategori> [hedef fiyat]
+    /liste
+    /sil <no>
+    /tara
+    /durum
+    /yardim
+
+Çalıştırma:
+    python telegram_bot.py            # sadece komutları dinler
+    python telegram_bot.py --dongu    # ayrıca 30 dakikada bir kendi tarar
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import re
+import sys
+import threading
+import time
+from datetime import datetime
+
+import requests
+
+from ayarlar import (
+    BILDIRIM_SOGUMA_SAATI,
+    GECMIS_DOSYASI,
+    MIN_INDIRIM_ORANI,
+    TAKIP_DOSYASI,
+    TELEGRAM_BOT_TOKEN,
+    TELEGRAM_CHAT_ID,
+    TREND_DURUM_DOSYASI,
+    fiyat_gecmisi_oku,
+    json_oku,
+    json_yaz,
+    log,
+    takip_listesi_oku,
+    tl_formatla,
+)
+from bildirim import telegram_gonder
+from fiyat_takip import canli_dongu, tara_ve_bildir
+from magaza_tarayici import fiyat_ayikla
+from trend_bulucu import genis_kaynak_bul, trend_mesaji, trend_takibe_al, trendleri_getir
+
+API = "https://api.telegram.org/bot{token}/{metot}"
+TARAMA_KILIDI = threading.Lock()
+
+
+def _kacis(metin) -> str:
+    return html.escape(str(metin or ""), quote=True)
+
+
+def yardim_metni() -> str:
+    return (
+        "🤖 <b>Teknoloji Fırsat Botu</b>\n\n"
+        "<b>Komutlar</b>\n"
+        "• <code>/baslat</code> — geniş canlı tarama akışını başlat (7/24)\n"
+        "• <code>/durdur</code> — canlı akışı duraklat\n"
+        "• <code>/ekle RTX 4070 ekran kartı</code> — kelimeyi takibe al\n"
+        "• <code>/ekle &lt;ürün linki&gt;</code> — doğrudan ürünü takibe al\n"
+        "• <code>/ekle AirPods Pro 2 15000</code> — hedef fiyatla ekle\n"
+        "• <code>/ekle Ekran Kartları</code> — kategori havuzuna ekle\n"
+        "• <code>/ekle M.2 SSD</code> · <code>/ekle Amazon Günün Fırsatları</code>\n"
+        "• <code>/liste</code> — takip listesi, fiyatlar ve ürün linkleri\n"
+        "• <code>/trend</code> — Türkiye'de trend olan ürünleri göster / takibe al\n"
+        "• <code>/sil 2</code> — listeden 2 numaralı ürünü çıkar\n"
+        "• <code>/tara</code> — beklemeden hemen tara (fırsatlar tek tek gelir)\n"
+        "• <code>/durum</code> — bot ve canlı akış durumu\n\n"
+        "📬 Bulunan her fırsat, liste beklemeden <b>tek tek</b> mesaj olarak gelir "
+        "(aynı ürün aynı fiyattan tekrar atılmaz).\n\n"
+        "💬 Komut yazmadan ürün adı da gönderebilirsin: "
+        "<code>iPhone 16 Pro Max</code> yazman yeterli, otomatik takibe alınır. "
+        "Birden çok ürünü alt alta yazabilirsin.\n\n"
+        f"⚙️ Gerçek indirim eşiği: %{MIN_INDIRIM_ORANI:g} düşüş · "
+        f"bildirim soğuması: {BILDIRIM_SOGUMA_SAATI:g} saat\n"
+        "🔒 Yalnızca yetkili sohbet komut verebilir."
+    )
+
+
+def hedef_fiyat_ayikla(metin: str) -> tuple[str, float | None]:
+    """
+    Son token'ı hedef fiyat olarak ayıklar. 'RTX 4070' gibi model
+    numaralarını yanlışlıkla hedef sanmamak için TL eki, ondalık ayraç
+    veya 10.000+ değer aranır.
+    """
+    metin = metin.strip()
+    m = re.search(
+        r"\s+(?:hedef(?:i)?\s*[:=]?\s*)?"
+        r"(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?|\d+)\s*(tl|₺)?\s*$",
+        metin,
+        re.I,
+    )
+    if not m:
+        return metin, None
+    ham, ek = m.group(1), m.group(2)
+    deger = fiyat_ayikla(ham)
+    fiyat_gibi = bool(
+        ek
+        or "," in ham
+        or "." in ham
+        or (deger is not None and deger >= 10_000)
+    )
+    temiz = metin[: m.start()].strip()
+    if not fiyat_gibi or not temiz or not deger:
+        return metin, None
+    return temiz, float(deger)
+
+
+def _link_mi(deger: str) -> bool:
+    alt = deger.lower().strip()
+    return alt.startswith("http://") or alt.startswith("https://") or alt.startswith("www.")
+
+
+def _link_normalize(deger: str) -> str:
+    deger = deger.strip()
+    if deger.lower().startswith("www."):
+        return "https://" + deger
+    return deger
+
+
+def komut_ekle(metin: str) -> str:
+    # Birden çok satır gönderildiyse her satırı ayrı ürün say.
+    satirlar = [s.strip() for s in metin.splitlines() if s.strip()]
+    if len(satirlar) > 1:
+        parcalar = [komut_ekle(s) for s in satirlar]
+        eklenen = sum(1 for p in parcalar if p.startswith("✅"))
+        baslik = f"📥 <b>{len(satirlar)} satır işlendi · {eklenen} yeni ürün</b>\n\n"
+        return baslik + "\n".join(parcalar)
+
+    deger, hedef = hedef_fiyat_ayikla(metin)
+    if not deger:
+        return "❌ Kullanım: <code>/ekle &lt;link, ürün adı veya kategori&gt; [hedef fiyat]</code>"
+
+    # Kategori / fırsat sayfası adı yazıldıysa geniş tarama havuzuna ekle.
+    genis = None if _link_mi(deger) else genis_kaynak_bul(deger)
+    ad = None
+    filtre_kelimeler: list[str] = []
+    if genis:
+        tip = genis["tip"]
+        deger = genis["deger"]
+        ad = genis["ad"]
+        filtre_kelimeler = genis.get("filtre_kelimeler") or []
+        hedef = None
+    elif _link_mi(deger):
+        tip = "url"
+        deger = _link_normalize(deger)
+    else:
+        tip = "kelime"
+
+    liste = takip_listesi_oku()
+    for mevcut in liste:
+        if str(mevcut.get("deger", "")).strip().lower() == deger.lower() and (
+            mevcut.get("tip") == tip or tip == "kelime"
+        ):
+            return "ℹ️ Bu ürün/kategori zaten takip listesinde."
+
+    yeni_id = max((int(x.get("id", 0)) for x in liste), default=0) + 1
+    yeni = {
+        "id": yeni_id,
+        "tip": tip,
+        "deger": deger,
+        "hedef_fiyat": hedef,
+        "eklenme": datetime.now().isoformat(timespec="seconds"),
+    }
+    if ad:
+        yeni["ad"] = ad
+    if filtre_kelimeler:
+        yeni["filtre_kelimeler"] = filtre_kelimeler
+    if tip in ("kategori", "indirim_sayfasi"):
+        yeni["kaynak"] = "genis_tarama"
+    liste.append(yeni)
+    json_yaz(TAKIP_DOSYASI, liste)
+
+    hedef_satiri = f"\n🎯 Hedef fiyat: <b>{tl_formatla(hedef)}</b>" if hedef else ""
+    if tip == "url":
+        urun_satiri = f'📦 <b><a href="{_kacis(deger)}">Ürün linki</a></b>'
+        alt_bilgi = "İlk fiyatı görmek için <code>/tara</code> yazabilirsin."
+    elif tip == "kategori":
+        urun_satiri = f"📂 <b>{_kacis(ad or deger)}</b> kategorisi"
+        alt_bilgi = (
+            "Bu kategorideki her gerçek fırsat tek tek mesaj olarak gelecek. "
+            "Canlı akış: <code>/baslat</code>"
+        )
+    elif tip == "indirim_sayfasi":
+        urun_satiri = f"🔥 <b>{_kacis(ad or deger)}</b> fırsat sayfası"
+        alt_bilgi = (
+            "Sayfadaki yeni fırsatlar tek tek mesaj olarak gelecek. "
+            "Canlı akış: <code>/baslat</code>"
+        )
+    else:
+        urun_satiri = f"📦 <b>{_kacis(deger[:120])}</b>"
+        alt_bilgi = "İlk fiyatı görmek için <code>/tara</code> yazabilirsin."
+    return (
+        f"✅ Takibe alındı (#{yeni_id})\n"
+        f"{urun_satiri}{hedef_satiri}\n\n"
+        f"{alt_bilgi}"
+    )
+
+
+def komut_liste() -> str:
+    liste = takip_listesi_oku()
+    if not liste:
+        return "📋 Takip listesi boş. <code>/ekle ürün adı</code> ile başla."
+
+    gecmis = fiyat_gecmisi_oku().get("urunler", {})
+    satirlar = [f"📋 <b>TAKİP LİSTESİ ({len(liste)})</b>", ""]
+    for i, item in enumerate(liste, 1):
+        kayit = gecmis.get(str(item.get("id")), {})
+        fiyat = kayit.get("son_fiyat") or kayit.get("en_dusuk_fiyat")
+        magaza = kayit.get("son_magaza") or kayit.get("en_dusuk_magaza") or "-"
+        hedef = item.get("hedef_fiyat")
+        ad = str(item.get("ad") or item.get("deger") or "")
+        link = kayit.get("son_link") or kayit.get("en_dusuk_link") or ""
+        if not link and item.get("tip") == "url":
+            link = str(item.get("deger") or "")
+        isim = _kacis(ad[:80])
+        if link:
+            satirlar.append(f'<b>{i}.</b> <a href="{_kacis(link)}">{isim}</a>')
+        else:
+            satirlar.append(f"<b>{i}.</b> {isim}")
+        if fiyat:
+            satirlar.append(
+                f"   💰 Son: <b>{tl_formatla(float(fiyat))}</b> · 🏪 {_kacis(magaza)[:40]}"
+            )
+        else:
+            satirlar.append("   💰 Henüz taranmadı")
+        if item.get("kaynak") == "trend":
+            satirlar.append("   🔥 Trend ürün (otomatik eklendi)")
+        if item.get("kaynak") == "trend-telefon":
+            satirlar.append("   📱 Trend telefon modeli (otomatik eklendi)")
+        if item.get("tip") == "kategori":
+            satirlar.append("   📂 Kategori havuzu — fırsatlar tek tek gelecek")
+        if item.get("tip") == "indirim_sayfasi":
+            satirlar.append("   🔥 Fırsat sayfası — yenilikler tek tek gelecek")
+        if hedef:
+            durum = "✅ altında" if fiyat and float(fiyat) <= float(hedef) else ""
+            satirlar.append(f"   🎯 Hedef: {tl_formatla(float(hedef))} {durum}")
+        # Ürün adı zaten linkli; ayrıca "Ürüne git" satırı listeyi şişiriyordu.
+    satirlar.append("")
+    satirlar.append("Silme: <code>/sil &lt;no&gt;</code>")
+    return "\n".join(satirlar)
+
+
+def komut_trend() -> str:
+    """Trendleri arka planda toplar; komut hemen yanıtlanır."""
+    if not TARAMA_KILIDI.acquire(blocking=False):
+        return "⏳ Zaten bir tarama/trend güncellemesi sürüyor. Birazdan tekrar dene."
+
+    def isi_yap() -> None:
+        try:
+            trendler = trendleri_getir()
+            sonuc = trend_takibe_al(zorla=True, bildir=False, trendler=trendler)
+            telegram_gonder(trend_mesaji(trendler, sonuc))
+        except Exception as hata:
+            log(f"Trend hatası: {hata}")
+            telegram_gonder(f"❌ Trend listesi alınamadı: {_kacis(str(hata)[:250])}")
+        finally:
+            TARAMA_KILIDI.release()
+
+    threading.Thread(target=isi_yap, daemon=True).start()
+    return "🔍 Türkiye'deki trend teknoloji ürünleri toplanıyor, birkaç saniye…"
+
+
+def komut_sil(metin: str) -> str:
+    try:
+        no = int(metin.strip().split()[0])
+    except (IndexError, ValueError):
+        return "❌ Kullanım: <code>/sil &lt;no&gt;</code> (numarayı /liste'den al)"
+    liste = takip_listesi_oku()
+    if no < 1 or no > len(liste):
+        return f"❌ Geçersiz numara. Listede {len(liste)} ürün var."
+    cikarilan = liste.pop(no - 1)
+    json_yaz(TAKIP_DOSYASI, liste)
+
+    gecmis = fiyat_gecmisi_oku()
+    gecmis.get("urunler", {}).pop(str(cikarilan.get("id")), None)
+    gecmis["son_guncelleme"] = datetime.now().isoformat(timespec="seconds")
+    json_yaz(GECMIS_DOSYASI, gecmis)
+    return f"🗑️ Silindi: <b>{_kacis(str(cikarilan.get('deger'))[:120])}</b>"
+
+
+# --- Canlı akış durumu (/baslat - /durdur) ---
+_AKIS_KILIDI = threading.Lock()
+_AKIS = {"aktif": False, "thread": None}
+
+
+def _akis_aktif_mi() -> bool:
+    with _AKIS_KILIDI:
+        return bool(_AKIS["aktif"])
+
+
+def _canli_isi() -> None:
+    try:
+        canli_dongu(devam_mi=_akis_aktif_mi, kilid=TARAMA_KILIDI)
+    except Exception as hata:
+        log(f"Canlı akış hatası: {hata}")
+    finally:
+        with _AKIS_KILIDI:
+            _AKIS["aktif"] = False
+            _AKIS["thread"] = None
+
+
+def _akis_baslat() -> bool:
+    """Canlı akış thread'ini başlatır; zaten çalışıyorsa False döner."""
+    with _AKIS_KILIDI:
+        thread = _AKIS.get("thread")
+        if _AKIS["aktif"] and thread is not None and thread.is_alive():
+            return False
+        _AKIS["aktif"] = True
+        thread = threading.Thread(target=_canli_isi, daemon=True, name="canli-akis")
+        _AKIS["thread"] = thread
+        thread.start()
+        return True
+
+
+def komut_baslat() -> str:
+    if _akis_baslat():
+        log("Canlı akış /baslat ile başlatıldı.")
+        return (
+            "▶️ <b>Canlı geniş tarama başlatıldı.</b>\n\n"
+            "Kategoriler ve fırsat sayfaları sırayla geziliyor; bulunan her "
+            "fırsat <b>tek tek</b> mesaj olarak buraya gelecek.\n"
+            "Durdurmak için: <code>/durdur</code>"
+        )
+    return "▶️ Canlı akış zaten çalışıyor.\nDurdurmak için: <code>/durdur</code>"
+
+
+def komut_durdur() -> str:
+    with _AKIS_KILIDI:
+        aktifti = bool(_AKIS["aktif"])
+        _AKIS["aktif"] = False
+    if aktifti:
+        log("Canlı akış /durdur ile durduruldu.")
+        return "⏸️ <b>Canlı akış durduruldu.</b>\nDevam etmek için: <code>/baslat</code>"
+    return "⏸️ Canlı akış zaten durgun.\nBaşlatmak için: <code>/baslat</code>"
+
+
+def komut_tara() -> str:
+    if not TARAMA_KILIDI.acquire(blocking=False):
+        return "⏳ Zaten bir tarama sürüyor. Bitince /liste ile sonuçları görebilirsin."
+
+    def isi_yap() -> None:
+        try:
+            telegram_gonder("⏳ <b>Tarama başladı…</b>\nTüm siteler kontrol ediliyor, birkaç dakika sürebilir.")
+            # Toplu özet mesajı yok: fırsatlar tarama sırasında tek tek gider.
+            tara_ve_bildir(bildir=True)
+        except Exception as hata:
+            log(f"Tarama hatası: {hata}")
+            telegram_gonder(f"❌ Tarama sırasında hata: {_kacis(str(hata)[:300])}")
+        finally:
+            TARAMA_KILIDI.release()
+
+    threading.Thread(target=isi_yap, daemon=True).start()
+    return "✅ Tarama arka planda başladı. Sonuçlar birazdan gelecek."
+
+
+def komut_durum() -> str:
+    liste = takip_listesi_oku()
+    gecmis = fiyat_gecmisi_oku()
+    son = gecmis.get("son_guncelleme") or "hiç"
+    trend_durum = json_oku(TREND_DURUM_DOSYASI, {}) or {}
+    trend_adet = sum(1 for i in liste if i.get("kaynak") == "trend")
+    trend_son = str(trend_durum.get("son_guncelleme") or "hiç")
+    kategori_adet = sum(
+        1 for i in liste if i.get("tip") in ("kategori", "indirim_sayfasi")
+    )
+    canli = "▶️ açık" if _akis_aktif_mi() else "⏸️ kapalı (/baslat)"
+    return (
+        "⚙️ <b>Durum</b>\n"
+        f"📋 Takip: {len(liste)} öğe\n"
+        f"📂 Geniş havuz: {kategori_adet} kategori/sayfa · canlı akış {canli}\n"
+        f"🔥 Trend takibi: {trend_adet} ürün · son kontrol {_kacis(trend_son)}\n"
+        f"🕒 Son güncelleme: {_kacis(str(son))}\n"
+        f"🎯 İndirim eşiği: %{MIN_INDIRIM_ORANI:g}\n"
+        f"⏱️ Bildirim soğuması: {BILDIRIM_SOGUMA_SAATI:g} saat\n"
+        "☁️ Bulut taraması: GitHub Actions (30 dk)"
+    )
+
+
+def _komut_ayikla(metin: str) -> tuple[str, str]:
+    metin = metin.strip()
+    if not metin.startswith("/"):
+        return "", metin
+    parca = metin.split(maxsplit=1)
+    komut = parca[0].split("@", 1)[0].lower()
+    kalan = parca[1] if len(parca) > 1 else ""
+    return komut, kalan
+
+
+_SELAMLAR = {
+    "merhaba", "selam", "selamlar", "sa", "slm", "hey", "hi", "hello",
+    "test", "deneme", "naber", "nasilsin", "nasılsın", "gunaydin", "günaydın",
+    "iyi aksamlar", "iyi akşamlar", "tesekkurler", "teşekkürler", "sagol", "sağol",
+}
+
+
+def _selam_mi(metin: str) -> bool:
+    kucuk = " ".join((metin or "").casefold().split())
+    return kucuk in _SELAMLAR or kucuk.endswith("?") or len(kucuk) > 160
+
+
+def komutu_isle(metin: str) -> str | None:
+    komut, kalan = _komut_ayikla(metin)
+    if komut in ("/start", "/yardim", "/help"):
+        return yardim_metni()
+    if komut == "/baslat":
+        return komut_baslat()
+    if komut == "/durdur":
+        return komut_durdur()
+    if komut == "/ekle":
+        return komut_ekle(kalan)
+    if komut == "/liste":
+        return komut_liste()
+    if komut == "/trend":
+        return komut_trend()
+    if komut == "/sil":
+        return komut_sil(kalan)
+    if komut == "/tara":
+        return komut_tara()
+    if komut == "/durum":
+        return komut_durum()
+    if komut:
+        return f"❓ Bilinmeyen komut: {_kacis(komut)}\n\n{yardim_metni()}"
+    # Komut yazılmadan gönderilen ürün adları da takibe alınır.
+    if metin.strip():
+        if _selam_mi(metin):
+            return yardim_metni()
+        return komut_ekle(metin)
+    return None
+
+
+def _get_me() -> str | None:
+    try:
+        yanit = requests.get(API.format(token=TELEGRAM_BOT_TOKEN, metot="getMe"), timeout=20)
+        veri = yanit.json()
+        if veri.get("ok"):
+            return veri["result"].get("username", "")
+        log(f"Bot doğrulanamadı: HTTP {yanit.status_code}")
+    except Exception as hata:
+        log(f"Telegram getMe hatası: {hata}")
+    return None
+
+
+def _komutlari_kur() -> None:
+    komutlar = [
+        {"command": "baslat", "description": "Canlı geniş taramayı başlat"},
+        {"command": "durdur", "description": "Canlı taramayı durdur"},
+        {"command": "ekle", "description": "Yeni ürün, link veya kategori takip et"},
+        {"command": "liste", "description": "Takip listesini göster"},
+        {"command": "trend", "description": "Türkiye'de trend ürünleri göster"},
+        {"command": "sil", "description": "Listeden ürün çıkar"},
+        {"command": "tara", "description": "Hemen tara"},
+        {"command": "durum", "description": "Bot durumunu göster"},
+        {"command": "yardim", "description": "Yardım"},
+    ]
+    try:
+        requests.post(
+            API.format(token=TELEGRAM_BOT_TOKEN, metot="setMyCommands"),
+            json={"commands": komutlar},
+            timeout=20,
+        )
+    except Exception:
+        pass
+
+
+def _birikmis_mesajlari_temizle() -> None:
+    """
+    Bot açılırken eski birikmiş update'leri sıfırlar. Webhook takılı
+    kalmışsa onu da kaldırır; aksi halde getUpdates 409 verir.
+    """
+    try:
+        yanit = requests.post(
+            API.format(token=TELEGRAM_BOT_TOKEN, metot="deleteWebhook"),
+            json={"drop_pending_updates": True},
+            timeout=20,
+        )
+        if yanit.json().get("ok"):
+            log("Eski birikmiş Telegram mesajları sıfırlandı.")
+        else:
+            log(f"Webhook temizleme yanıtı: {yanit.text[:200]}")
+    except Exception as hata:
+        log(f"Eski mesajlar temizlenemedi: {hata}")
+
+    # Ek güvence: webhook'suz getUpdates çağrısında da bekleyenleri at.
+    try:
+        requests.get(
+            API.format(token=TELEGRAM_BOT_TOKEN, metot="getUpdates"),
+            params={"timeout": 0, "drop_pending_updates": "true"},
+            timeout=20,
+        )
+    except Exception:
+        pass
+
+
+def periyodik_tarama(bekle_dakika: int = 30) -> None:
+    while True:
+        time.sleep(max(5, bekle_dakika) * 60)
+        if not TARAMA_KILIDI.acquire(blocking=False):
+            continue
+        try:
+            # Trend ürünler 12 saatte bir kendiliğinden takibe alınır.
+            # (Toplu liste mesajı yok; fırsatlar taramada tekli gider.)
+            try:
+                trend_takibe_al(bildir=False)
+            except Exception as hata:
+                log(f"Trend kontrolü atlandı: {hata}")
+            log("Periyodik tarama başladı.")
+            tara_ve_bildir(bildir=True)
+        except Exception as hata:
+            log(f"Periyodik tarama hatası: {hata}")
+        finally:
+            TARAMA_KILIDI.release()
+
+
+def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+    parser = argparse.ArgumentParser(description="Telegram fiyat botu")
+    parser.add_argument(
+        "--dongu",
+        action="store_true",
+        help="Geriye dönük uyumluluk: canlı akışı aç (artık varsayılan davranış)",
+    )
+    parser.add_argument(
+        "--canlisiz",
+        action="store_true",
+        help="Açılışta canlı akışı otomatik başlatma; /baslat ile başlatılır",
+    )
+    args = parser.parse_args()
+
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+        print("❌ TELEGRAM_BOT_TOKEN ve TELEGRAM_CHAT_ID .env içinde tanımlı olmalı.")
+        return 1
+
+    kullanici = _get_me()
+    if kullanici is None:
+        print("❌ Bot token doğrulanamadı. Token'ı kontrol et.")
+        return 1
+
+    _komutlari_kur()
+    _birikmis_mesajlari_temizle()
+    print(f"🤖 @{kullanici} çalışıyor. Yetkili sohbet: {TELEGRAM_CHAT_ID}")
+    print("   Komutlar: /baslat /durdur /ekle /liste /sil /tara /durum /yardim")
+
+    # Bot açıldığında canlı geniş tarama kendiliğinden başlar (7/24 while True).
+    # /durdur ile duraklatılır, /baslat ile kaldığı yerden devam eder.
+    if not args.canlisiz:
+        if _akis_baslat():
+            print("   ▶ Canlı geniş tarama akışı başladı (7/24).")
+
+    offset: int | None = None
+    while True:
+        try:
+            parametreler = {"timeout": 30, "allowed_updates": '["message"]'}
+            if offset is not None:
+                parametreler["offset"] = offset
+            yanit = requests.get(
+                API.format(token=TELEGRAM_BOT_TOKEN, metot="getUpdates"),
+                params=parametreler,
+                timeout=40,
+            )
+            if yanit.status_code == 401:
+                log("HATA: Bot token geçersiz (401).")
+                return 1
+            if yanit.status_code == 409:
+                log("HATA: Aynı token başka bir yerde çalışıyor (409).")
+                time.sleep(10)
+                continue
+            veri = yanit.json()
+            if not veri.get("ok"):
+                log(f"getUpdates hatası: {veri}")
+                time.sleep(5)
+                continue
+            for guncelleme in veri.get("result", []):
+                offset = int(guncelleme["update_id"]) + 1
+                mesaj = guncelleme.get("message")
+                if not mesaj:
+                    continue
+                sohbet_id = str(mesaj.get("chat", {}).get("id", ""))
+                if sohbet_id != str(TELEGRAM_CHAT_ID):
+                    # Yetkisiz sohbetler tamamen yok sayılır.
+                    continue
+                metin = mesaj.get("text") or ""
+                if not metin:
+                    continue
+                cevap = komutu_isle(metin)
+                if cevap:
+                    telegram_gonder(cevap, chat_id=sohbet_id)
+        except KeyboardInterrupt:
+            print("\nBot kapatıldı.")
+            return 0
+        except requests.RequestException as hata:
+            log(f"Bağlantı hatası: {hata}; 5 sn sonra tekrar.")
+            time.sleep(5)
+        except Exception as hata:
+            log(f"Beklenmeyen bot hatası: {hata}")
+            time.sleep(5)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,1166 @@
+{
+  "son_guncelleme": "2026-12-11T11:14:46+00:00",
+  "urunler": {
+    "1": {
+      "sorgu": "RTX 4070 ekran kartı",
+      "olusturma": "2026-12-11T09:33:10+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T09:33:10+00:00",
+          "fiyat": 55860.0,
+          "magaza": "n11/atomikbilgisayar",
+          "site": "Akakçe"
+        }
+      ],
+      "tip": "kelime",
+      "hedef_fiyat": null,
+      "son_fiyat": 55860.0,
+      "son_urun_adi": "MSI RTX 4070 Ventus 2X E 12G OC 192 Bit GDDR6X 12 GB Ekran Kartı",
+      "son_magaza": "n11/atomikbilgisayar",
+      "son_link": "https://www.n11.com/urun/msi-vga-geforce-rtx4070-ventus-2x-e-12g-oc-12gb-gddr6x-hdmi-dp-192bit-ekran-karti-143188258?magaza=atomikbilgisayar",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:03:19+00:00",
+      "en_dusuk_fiyat": 55860.0,
+      "en_dusuk_urun_adi": "MSI RTX 4070 Ventus 2X E 12G OC 192 Bit GDDR6X 12 GB Ekran KartÄ±",
+      "en_dusuk_magaza": "n11/atomikbilgisayar",
+      "en_dusuk_link": "https://www.n11.com/urun/msi-vga-geforce-rtx4070-ventus-2x-e-12g-oc-12gb-gddr6x-hdmi-dp-192bit-ekran-karti-143188258?magaza=atomikbilgisayar",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T09:33:10+00:00",
+      "ad": "RTX 4070 ekran kartı"
+    },
+    "3": {
+      "sorgu": "PlayStation 5 Slim",
+      "olusturma": "2026-12-11T09:46:05+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T09:46:05+00:00",
+          "fiyat": 37999.0,
+          "magaza": "İtopya",
+          "site": "İtopya"
+        }
+      ],
+      "tip": "kelime",
+      "hedef_fiyat": null,
+      "son_fiyat": 37999.0,
+      "son_urun_adi": "Sony PlayStation 5 Slim Digital Edition D Chassis 30th Anniversary Edition Oyun Konsolu (Resmi Distribütör Garantili)",
+      "son_magaza": "İtopya",
+      "son_link": "https://www.itopya.com/sony-playstation-5-slim-digital-edition-d-chassis-30th-anniversary-edition-oyun-konsolu-resmi-distr_u27298",
+      "son_site": "İtopya",
+      "son_kontrol": "2026-12-11T11:06:11+00:00",
+      "en_dusuk_fiyat": 37999.0,
+      "en_dusuk_urun_adi": "Sony PlayStation 5 Slim Digital Edition D Chassis 30th Anniversary Edition Oyun Konsolu (Resmi Distribütör Garantili)",
+      "en_dusuk_magaza": "İtopya",
+      "en_dusuk_link": "https://www.itopya.com/sony-playstation-5-slim-digital-edition-d-chassis-30th-anniversary-edition-oyun-konsolu-resmi-distr_u27298",
+      "en_dusuk_site": "İtopya",
+      "en_dusuk_tarih": "2026-12-11T09:46:05+00:00",
+      "ad": "PlayStation 5 Slim"
+    },
+    "2": {
+      "sorgu": "AirPods Pro 2",
+      "olusturma": "2026-12-11T09:50:41+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T09:50:41+00:00",
+          "fiyat": 12899.0,
+          "magaza": "Pttavm/HKTeknoloji",
+          "site": "Akakçe"
+        }
+      ],
+      "tip": "kelime",
+      "hedef_fiyat": null,
+      "son_fiyat": 12899.0,
+      "son_urun_adi": "AirPods Pro 2. Nesil Type-C",
+      "son_magaza": "Pttavm/HKTeknoloji",
+      "son_link": "https://www.pttavm.com/apple-mtjv3tu-a-airpods-pro-2-nesil-kulaklik-ve-magsafe-sarj-kutusu-usb-c-p-2010108469",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:04:51+00:00",
+      "en_dusuk_fiyat": 12899.0,
+      "en_dusuk_urun_adi": "AirPods Pro 2. Nesil Type-C",
+      "en_dusuk_magaza": "Pttavm/HKTeknoloji",
+      "en_dusuk_link": "https://www.pttavm.com/apple-mtjv3tu-a-airpods-pro-2-nesil-kulaklik-ve-magsafe-sarj-kutusu-usb-c-p-2010108469",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T09:50:41+00:00",
+      "ad": "AirPods Pro 2"
+    },
+    "4": {
+      "sorgu": "iPhone 17 pro max",
+      "olusturma": "2026-12-11T10:07:25+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:07:25+00:00",
+          "fiyat": 105999.0,
+          "magaza": "Pazarama",
+          "site": "Akakçe"
+        }
+      ],
+      "tip": "kelime",
+      "hedef_fiyat": null,
+      "son_fiyat": 105999.0,
+      "son_urun_adi": "iPhone 17 Pro Max 256 GB Abis",
+      "son_magaza": "Pazarama",
+      "son_link": "https://www.pazarama.com/iphone-17-pro-max-256gb-abis-ithalatci-garantili-p-prm6527693375198?magaza=masterfone",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:07:29+00:00",
+      "en_dusuk_fiyat": 105999.0,
+      "en_dusuk_urun_adi": "iPhone 17 Pro Max 256 GB Abis",
+      "en_dusuk_magaza": "Pazarama",
+      "en_dusuk_link": "https://www.pazarama.com/iphone-17-pro-max-256gb-abis-ithalatci-garantili-p-prm6527693375198?magaza=masterfone",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:07:25+00:00",
+      "ad": "iPhone 17 pro max"
+    },
+    "5": {
+      "sorgu": "https://www.akakce.com/ekran-karti/en-ucuz-inno3d-rtx-5080-x3-n50803-16d7-176068n-256-bit-gddr7-16-gb-fiyati,925262493.html",
+      "olusturma": "2026-12-11T10:14:06+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:14:06+00:00",
+          "fiyat": 123160.3,
+          "magaza": "Akakçe",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Inno3D RTX 5080 X3 N50803-16D7-176068N 256 Bit GDDR7 16 GB Ekran Kartı",
+      "tip": "url",
+      "hedef_fiyat": null,
+      "son_fiyat": 123160.3,
+      "son_urun_adi": "Inno3D RTX 5080 X3 N50803-16D7-176068N 256 Bit GDDR7 16 GB Ekran Kartı",
+      "son_magaza": "n11/garajonline",
+      "son_link": "https://www.n11.com/urun/inno3d-nvidia-geforce-rtx5080-x3-n50803-16d7-176068n-16-gb-gddr7-256-bit-ekran-karti-66983810?magaza=garajonline",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:01:08+00:00",
+      "en_dusuk_fiyat": 123160.3,
+      "en_dusuk_urun_adi": "Inno3d Nvidia Geforce Rtx5080 X3 N50803-16D7-176068N 16 GB GDDR7 256 Bit Ekran Kartı Fiyatları ve Özellikleri",
+      "en_dusuk_magaza": "Akakçe",
+      "en_dusuk_link": "https://www.n11.com/urun/inno3d-nvidia-geforce-rtx5080-x3-n50803-16d7-176068n-16-gb-gddr7-256-bit-ekran-karti-66983810",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:14:06+00:00"
+    },
+    "6": {
+      "sorgu": "https://www.akakce.com/kulaklik/en-ucuz-jbl-t160-kulak-ici-fiyati,1219318812.html",
+      "olusturma": "2026-12-11T10:14:54+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:14:54+00:00",
+          "fiyat": 359.0,
+          "magaza": "Akakçe",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "JBL T160 Kablolu Kulak İçi Kulaklık",
+      "tip": "url",
+      "hedef_fiyat": null,
+      "son_fiyat": 359.0,
+      "son_urun_adi": "JBL T160 Kablolu Kulak İçi Kulaklık",
+      "son_magaza": "Akakçe",
+      "son_link": "https://www.akakce.com/kulaklik/en-ucuz-jbl-t160-kulak-ici-fiyati,1219318812.html",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:01:15+00:00",
+      "en_dusuk_fiyat": 359.0,
+      "en_dusuk_urun_adi": "JBL T160 Kablolu Kulak İçi Kulaklık",
+      "en_dusuk_magaza": "Akakçe",
+      "en_dusuk_link": "https://www.akakce.com/kulaklik/en-ucuz-jbl-t160-kulak-ici-fiyati,1219318812.html",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:14:54+00:00"
+    },
+    "7": {
+      "sorgu": "https://www.akakce.com/islemci/en-ucuz-amd-ryzen-7-9800x3d-sekiz-cekirdek-4-7-ghz-kutulu-fiyati,870902138.html",
+      "olusturma": "2026-12-11T10:15:02+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:15:02+00:00",
+          "fiyat": 25539.26,
+          "magaza": "Hepsiburada/Dfs Bilgisayar",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "AMD Ryzen 7 9800X3D Sekiz Çekirdek 4.7 GHz Kutulu İşlemci",
+      "tip": "url",
+      "hedef_fiyat": null,
+      "son_fiyat": 25539.26,
+      "son_urun_adi": "AMD Ryzen 7 9800X3D Sekiz Çekirdek 4.7 GHz Kutulu İşlemci",
+      "son_magaza": "Hepsiburada/Dfs Bilgisayar",
+      "son_link": "https://www.hepsiburada.com/amd-ryzen-7-9800x3d-5-20-ghz-am5-96-mb-v-cache-120-w-box-5-nesil-islemci-p-HBCV00007A20HS?magaza=Dfs%20Bilgisayar",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:01:20+00:00",
+      "en_dusuk_fiyat": 25539.26,
+      "en_dusuk_urun_adi": "AMD Ryzen 7 9800X3D Sekiz Çekirdek 4.7 GHz Kutulu İşlemci",
+      "en_dusuk_magaza": "Hepsiburada/Dfs Bilgisayar",
+      "en_dusuk_link": "https://www.hepsiburada.com/amd-ryzen-7-9800x3d-5-20-ghz-am5-96-mb-v-cache-120-w-box-5-nesil-islemci-p-HBCV00007A20HS?magaza=Dfs%20Bilgisayar",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:15:02+00:00"
+    },
+    "8": {
+      "sorgu": "https://www.akakce.com/ssd/en-ucuz-kioxia-960-gb-exceria-ltc10z960gg8-2-5-sata-3-0-fiyati,709266791.html",
+      "olusturma": "2026-12-11T10:33:00+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:33:00+00:00",
+          "fiyat": 5849.0,
+          "magaza": "Amazon Türkiye/Vizyon Bilgisayar",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Kioxia Exceria LTC10Z960GG8 Sata 3.0 2.5\\\" 960 GB SSD",
+      "tip": "url",
+      "hedef_fiyat": null,
+      "son_fiyat": 5849.0,
+      "son_urun_adi": "Kioxia Exceria LTC10Z960GG8 Sata 3.0 2.5&quot; 960 GB SSD",
+      "son_magaza": "Amazon Türkiye/Vizyon Bilgisayar",
+      "son_link": "https://www.amazon.com.tr/dp/B087CPLJHX?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:01:25+00:00",
+      "en_dusuk_fiyat": 5849.0,
+      "en_dusuk_urun_adi": "Kioxia Exceria LTC10Z960GG8 Sata 3.0 2.5&quot; 960 GB SSD",
+      "en_dusuk_magaza": "Amazon Türkiye/Vizyon Bilgisayar",
+      "en_dusuk_link": "https://www.amazon.com.tr/dp/B087CPLJHX?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:33:00+00:00"
+    },
+    "9": {
+      "sorgu": "https://www.akakce.com/ekran-karti/en-ucuz-gigabyte-rtx-5060-windforce-max-oc-8g-gv-n5060wf2max-oc-8gd-128-bit-gddr7-8-gb-fiyati,1138643599.html",
+      "olusturma": "2026-12-11T10:33:04+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:33:04+00:00",
+          "fiyat": 34572.67,
+          "magaza": "n11/huracan-pc",
+          "site": "Akakçe"
+        },
+        {
+          "tarih": "2026-12-11T10:44:15+00:00",
+          "fiyat": 34912.5,
+          "magaza": "Hepsiburada/deltabilgisayar",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Gigabyte RTX 5060 Windforce Max OC 8G GV-N5060WF2MAX OC-8GD 128 Bit GDDR7 8 GB Ekran Kartı",
+      "tip": "url",
+      "hedef_fiyat": null,
+      "son_fiyat": 34912.5,
+      "son_urun_adi": "Gigabyte RTX 5060 Windforce Max OC 8G GV-N5060WF2MAX OC-8GD 128 Bit GDDR7 8 GB Ekran Kartı",
+      "son_magaza": "Hepsiburada/deltabilgisayar",
+      "son_link": "https://www.hepsiburada.com/gigabyte-rtx5060-gv-n5060wf2max-oc-8gd-windforce-max-oc-8gb-gddr7-128bit-p-HBCV0000ANJ54Z?magaza=deltabilgisayar",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:01:31+00:00",
+      "en_dusuk_fiyat": 34572.67,
+      "en_dusuk_urun_adi": "Gigabyte RTX 5060 Windforce Max OC 8G GV-N5060WF2MAX OC-8GD 128 Bit GDDR7 8 GB Ekran Kartı",
+      "en_dusuk_magaza": "n11/huracan-pc",
+      "en_dusuk_link": "https://www.n11.com/urun/gigabyte-geforce-rtx5060-windforce-max-oc-gv-n5060wf2max-oc-8gd-103379908?magaza=huracan-pc",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:33:04+00:00"
+    },
+    "10": {
+      "sorgu": "https://www.akakce.com/monitor/en-ucuz-asus-tuf-vg279qm-27-1ms-full-hd-g-sync-pivot-ips-oyuncu-u-fiyati,635048875.html",
+      "olusturma": "2026-12-11T10:33:10+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:33:10+00:00",
+          "fiyat": 15499.0,
+          "magaza": "Gaming.Gen.TR",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Asus TUF Gaming VG279QM 27\\\" 1 ms Full HD Pivot IPS 280 Hz OC Oyuncu Monitörü",
+      "tip": "url",
+      "hedef_fiyat": null,
+      "son_fiyat": 15499.0,
+      "son_urun_adi": "Asus TUF Gaming VG279QM 27&quot; 1 ms Full HD Pivot IPS 280 Hz OC Oyuncu Monitörü",
+      "son_magaza": "Gaming.Gen.TR",
+      "son_link": "https://www.gaming.gen.tr/urun/4869/asus-tuf-gaming-vg279qm-27-inc-280hz-1ms-full-hd-adaptive-sync-fast-ips-pivot-gaming-monitor/",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:01:37+00:00",
+      "en_dusuk_fiyat": 15499.0,
+      "en_dusuk_urun_adi": "Asus TUF Gaming VG279QM 27&quot; 1 ms Full HD Pivot IPS 280 Hz OC Oyuncu Monitörü",
+      "en_dusuk_magaza": "Gaming.Gen.TR",
+      "en_dusuk_link": "https://www.gaming.gen.tr/urun/4869/asus-tuf-gaming-vg279qm-27-inc-280hz-1ms-full-hd-adaptive-sync-fast-ips-pivot-gaming-monitor/",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:33:10+00:00"
+    },
+    "12": {
+      "sorgu": "https://www.akakce.com/islemci/en-ucuz-intel-ultra-7-270k-plus-yirmi-dort-cekirdek-3-7-ghz-fiyati,1456232677.html",
+      "olusturma": "2026-12-11T10:33:17+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:33:17+00:00",
+          "fiyat": 19149.99,
+          "magaza": "Amazon Türkiye/Magıc Teknolojı",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Intel Ultra 7 270K Plus Yirmi Dört Çekirdek 3.7 GHz İşlemci",
+      "tip": "url",
+      "hedef_fiyat": null,
+      "son_fiyat": 19149.99,
+      "son_urun_adi": "Intel Ultra 7 270K Plus Yirmi Dört Çekirdek 3.7 GHz İşlemci",
+      "son_magaza": "Amazon Türkiye/Magıc Teknolojı",
+      "son_link": "https://www.amazon.com.tr/dp/B0GVDVZP97?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:01:46+00:00",
+      "en_dusuk_fiyat": 19149.99,
+      "en_dusuk_urun_adi": "Intel Ultra 7 270K Plus Yirmi Dört Çekirdek 3.7 GHz İşlemci",
+      "en_dusuk_magaza": "Amazon Türkiye/Magıc Teknolojı",
+      "en_dusuk_link": "https://www.amazon.com.tr/dp/B0GVDVZP97?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:33:17+00:00"
+    },
+    "16": {
+      "sorgu": "iPhone 16 Pro Max",
+      "olusturma": "2026-12-11T10:39:20+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:39:20+00:00",
+          "fiyat": 124649.0,
+          "magaza": "Trendruum.com",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "iPhone 16 Pro Max",
+      "tip": "kelime",
+      "hedef_fiyat": null,
+      "son_fiyat": 124649.0,
+      "son_urun_adi": "iPhone 16 Pro Max 256 GB Çöl Titanyum",
+      "son_magaza": "Trendruum.com",
+      "son_link": "https://www.trendruum.com/urunler/apple-iphone-16-pro-max-256gb-col-titanyumapple-turkiye-garantili-7023532?utm_source=akakce&utm_medium=comparison",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:11:03+00:00",
+      "en_dusuk_fiyat": 124649.0,
+      "en_dusuk_urun_adi": "iPhone 16 Pro Max 256 GB Çöl Titanyum",
+      "en_dusuk_magaza": "Trendruum.com",
+      "en_dusuk_link": "https://www.trendruum.com/urunler/apple-iphone-16-pro-max-256gb-col-titanyumapple-turkiye-garantili-7023532?utm_source=akakce&utm_medium=comparison",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:39:20+00:00"
+    },
+    "22": {
+      "sorgu": "iPhone 13",
+      "olusturma": "2026-12-11T10:40:33+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:40:33+00:00",
+          "fiyat": 49609.39,
+          "magaza": "Pttavm",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "iPhone 13",
+      "tip": "kelime",
+      "hedef_fiyat": null,
+      "son_fiyat": 49609.39,
+      "son_urun_adi": "iPhone 13 256 GB Gece Yarısı",
+      "son_magaza": "Pttavm",
+      "son_link": "https://www.pttavm.com/apple-iphone-13-256-gb-siyah-ithalatci-garantili-p-2015245981",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T10:40:33+00:00",
+      "en_dusuk_fiyat": 49609.39,
+      "en_dusuk_urun_adi": "iPhone 13 256 GB Gece Yarısı",
+      "en_dusuk_magaza": "Pttavm",
+      "en_dusuk_link": "https://www.pttavm.com/apple-iphone-13-256-gb-siyah-ithalatci-garantili-p-2015245981",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:40:33+00:00"
+    },
+    "k23-ece0f309fc": {
+      "sorgu": "https://www.akakce.com/ekran-karti/en-ucuz-inno3d-rtx-5080-x3-n50803-16d7-176068n-256-bit-gddr7-16-gb-fiyati,925262493.html",
+      "olusturma": "2026-12-11T10:44:12+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:44:12+00:00",
+          "fiyat": 123160.3,
+          "magaza": "n11/garajonline",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Inno3D RTX 5080 X3 N50803-16D7-176068N 256 Bit GDDR7 16 GB Ekran Kartı",
+      "tip": "kategori",
+      "kategori": "Ekran Kartları",
+      "son_fiyat": 123160.3,
+      "son_urun_adi": "Inno3D RTX 5080 X3 N50803-16D7-176068N 256 Bit GDDR7 16 GB Ekran Kartı",
+      "son_magaza": "n11/garajonline",
+      "son_link": "https://www.n11.com/urun/inno3d-nvidia-geforce-rtx5080-x3-n50803-16d7-176068n-16-gb-gddr7-256-bit-ekran-karti-66983810?magaza=garajonline",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T10:59:25+00:00",
+      "en_dusuk_fiyat": 123160.3,
+      "en_dusuk_urun_adi": "Inno3D RTX 5080 X3 N50803-16D7-176068N 256 Bit GDDR7 16 GB Ekran Kartı",
+      "en_dusuk_magaza": "n11/garajonline",
+      "en_dusuk_link": "https://www.n11.com/urun/inno3d-nvidia-geforce-rtx5080-x3-n50803-16d7-176068n-16-gb-gddr7-256-bit-ekran-karti-66983810?magaza=garajonline",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:44:12+00:00",
+      "son_bildirim": "2026-12-11T10:44:13+00:00",
+      "son_bildirim_fiyati": 123160.3
+    },
+    "k23-eecd315efa": {
+      "sorgu": "https://www.akakce.com/ekran-karti/en-ucuz-gigabyte-rtx-5060-windforce-max-oc-8g-gv-n5060wf2max-oc-8gd-128-bit-gddr7-8-gb-fiyati,1138643599.html",
+      "olusturma": "2026-12-11T10:44:16+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:44:16+00:00",
+          "fiyat": 34912.5,
+          "magaza": "Hepsiburada/deltabilgisayar",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Gigabyte RTX 5060 Windforce Max OC 8G GV-N5060WF2MAX OC-8GD 128 Bit GDDR7 8 GB Ekran Kartı",
+      "tip": "kategori",
+      "kategori": "Ekran Kartları",
+      "son_fiyat": 34912.5,
+      "son_urun_adi": "Gigabyte RTX 5060 Windforce Max OC 8G GV-N5060WF2MAX OC-8GD 128 Bit GDDR7 8 GB Ekran Kartı",
+      "son_magaza": "Hepsiburada/deltabilgisayar",
+      "son_link": "https://www.hepsiburada.com/gigabyte-rtx5060-gv-n5060wf2max-oc-8gd-windforce-max-oc-8gb-gddr7-128bit-p-HBCV0000ANJ54Z?magaza=deltabilgisayar",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T10:59:28+00:00",
+      "en_dusuk_fiyat": 34912.5,
+      "en_dusuk_urun_adi": "Gigabyte RTX 5060 Windforce Max OC 8G GV-N5060WF2MAX OC-8GD 128 Bit GDDR7 8 GB Ekran Kartı",
+      "en_dusuk_magaza": "Hepsiburada/deltabilgisayar",
+      "en_dusuk_link": "https://www.hepsiburada.com/gigabyte-rtx5060-gv-n5060wf2max-oc-8gd-windforce-max-oc-8gb-gddr7-128bit-p-HBCV0000ANJ54Z?magaza=deltabilgisayar",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:44:16+00:00",
+      "son_bildirim": "2026-12-11T10:44:18+00:00",
+      "son_bildirim_fiyati": 34912.5
+    },
+    "k28-b531c1c2d3": {
+      "sorgu": "https://www.akakce.com/ssd/en-ucuz-kioxia-exceria-g3-lvc10z002tg8-pci-express-5-0-2-tb-m-2-fiyati,1356401266.html",
+      "olusturma": "2026-12-11T10:44:25+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:44:25+00:00",
+          "fiyat": 15178.16,
+          "magaza": "Hepsiburada/Hepsiburada",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Kioxia Exceria G3 LVC10Z002TG8 PCI-Express 5.0 2 TB M.2 SSD",
+      "tip": "kategori",
+      "kategori": "M.2 SSD",
+      "son_fiyat": 15178.16,
+      "son_urun_adi": "Kioxia Exceria G3 LVC10Z002TG8 PCI-Express 5.0 2 TB M.2 SSD",
+      "son_magaza": "Hepsiburada/Hepsiburada",
+      "son_link": "https://www.hepsiburada.com/kioxia-exceria-g3-2tb-m-2-nvme-pcie-5-0-ssd-10000-9600-mb-s-lvc10z002tg8-p-HBCV0000D5SH7N?magaza=Hepsiburada",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:00:05+00:00",
+      "en_dusuk_fiyat": 15178.16,
+      "en_dusuk_urun_adi": "Kioxia Exceria G3 LVC10Z002TG8 PCI-Express 5.0 2 TB M.2 SSD",
+      "en_dusuk_magaza": "Hepsiburada/Hepsiburada",
+      "en_dusuk_link": "https://www.hepsiburada.com/kioxia-exceria-g3-2tb-m-2-nvme-pcie-5-0-ssd-10000-9600-mb-s-lvc10z002tg8-p-HBCV0000D5SH7N?magaza=Hepsiburada",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:44:25+00:00",
+      "son_bildirim": "2026-12-11T10:44:27+00:00",
+      "son_bildirim_fiyati": 15178.16
+    },
+    "k28-601b3d835f": {
+      "sorgu": "https://www.akakce.com/ssd/en-ucuz-western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2-fiyati,1168512614.html",
+      "olusturma": "2026-12-11T10:44:30+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:44:30+00:00",
+          "fiyat": 4801.5,
+          "magaza": "Pttavm/tulparlife",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Western Digital Blue SN5100 WDS500G5B0E PCI-Express 4.0 500 GB M.2 SSD",
+      "tip": "kategori",
+      "kategori": "M.2 SSD",
+      "son_fiyat": 4801.5,
+      "son_urun_adi": "Western Digital Blue SN5100 WDS500G5B0E PCI-Express 4.0 500 GB M.2 SSD",
+      "son_magaza": "Pttavm/tulparlife",
+      "son_link": "https://www.pttavm.com/western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2-ssd-p-2007802542",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:00:07+00:00",
+      "en_dusuk_fiyat": 4801.5,
+      "en_dusuk_urun_adi": "Western Digital Blue SN5100 WDS500G5B0E PCI-Express 4.0 500 GB M.2 SSD",
+      "en_dusuk_magaza": "Pttavm/tulparlife",
+      "en_dusuk_link": "https://www.pttavm.com/western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2-ssd-p-2007802542",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:44:30+00:00",
+      "son_bildirim": "2026-12-11T10:44:31+00:00",
+      "son_bildirim_fiyati": 4801.5
+    },
+    "k30-448cfbc578": {
+      "sorgu": "https://www.akakce.com/ssd/en-ucuz-crucial-p310-ct1000p310ssd8-pci-express-4-0-1-tb-m-2-fiyati,845633288.html",
+      "olusturma": "2026-12-11T10:44:37+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:44:37+00:00",
+          "fiyat": 8027.5,
+          "magaza": "idefix/Gamer Bilişim",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Crucial P310 CT1000P310SSD8 PCI-Express 4.0 1 TB M.2 SSD",
+      "tip": "indirim_sayfasi",
+      "kategori": "Akakçe İndirimli Ürünler",
+      "son_fiyat": 8027.5,
+      "son_urun_adi": "Crucial P310 CT1000P310SSD8 PCI-Express 4.0 1 TB M.2 SSD",
+      "son_magaza": "idefix/Gamer Bilişim",
+      "son_link": "https://www.idefix.com/crucial-p310-ct1000p310ssd8-1tb-71006000mbs-m2-2280-pcie-40-nvme-ssd-p-19610655?vendorId=5612",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:00:23+00:00",
+      "en_dusuk_fiyat": 8027.5,
+      "en_dusuk_urun_adi": "Crucial P310 CT1000P310SSD8 PCI-Express 4.0 1 TB M.2 SSD",
+      "en_dusuk_magaza": "idefix/Gamer Bilişim",
+      "en_dusuk_link": "https://www.idefix.com/crucial-p310-ct1000p310ssd8-1tb-71006000mbs-m2-2280-pcie-40-nvme-ssd-p-19610655?vendorId=5612",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:44:37+00:00",
+      "son_bildirim": "2026-12-11T10:44:38+00:00",
+      "son_bildirim_fiyati": 8027.5
+    },
+    "k30-8992c035d0": {
+      "sorgu": "https://www.akakce.com/ram/en-ucuz-crucial-64-gb-2x32-ddr5-4800-mhz-cl40-ct2k32g48c40s5-fiyati,1913613016.html",
+      "olusturma": "2026-12-11T10:44:41+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:44:41+00:00",
+          "fiyat": 49999.0,
+          "magaza": "n11/garajonline",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Crucial 64 GB (2x32) 4800 MHz CL40 CT2K32G48C40S5 DDR5 Ram",
+      "tip": "indirim_sayfasi",
+      "kategori": "Akakçe İndirimli Ürünler",
+      "son_fiyat": 49999.0,
+      "son_urun_adi": "Crucial 64 GB (2x32) 4800 MHz CL40 CT2K32G48C40S5 DDR5 Ram",
+      "son_magaza": "Trendyol/Garaj Online Elektronik",
+      "son_link": "https://www.trendyol.com/crucial/64gb-kit-2x32gb-ddr5-4800-sodimm-cl40-16gbit-ct2k32g48c40s5-notebook-ram-bellek-p-309108321?merchantId=124551",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:00:24+00:00",
+      "en_dusuk_fiyat": 49999.0,
+      "en_dusuk_urun_adi": "Crucial 64 GB (2x32) 4800 MHz CL40 CT2K32G48C40S5 DDR5 Ram",
+      "en_dusuk_magaza": "n11/garajonline",
+      "en_dusuk_link": "https://www.n11.com/urun/crucial-ct2k32g48c40s5-64-gb-2x32-ddr5-4800-mhz-cl40-notebook-ram-6498257?magaza=garajonline",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:44:41+00:00",
+      "son_bildirim": "2026-12-11T10:44:43+00:00",
+      "son_bildirim_fiyati": 49999.0
+    },
+    "14": {
+      "sorgu": "iPhone 17",
+      "olusturma": "2026-12-11T10:45:45+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:45:45+00:00",
+          "fiyat": 82999.0,
+          "magaza": "Pttavm",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "iPhone 17",
+      "tip": "kelime",
+      "hedef_fiyat": null,
+      "son_fiyat": 82999.0,
+      "son_urun_adi": "iPhone 17 256 GB Ada Çayı",
+      "son_magaza": "Pttavm",
+      "son_link": "https://www.pttavm.com/apple-iphone-17-256-gb-ada-cayi-ithalatci-garantili-p-1405486636",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:08:38+00:00",
+      "en_dusuk_fiyat": 82999.0,
+      "en_dusuk_urun_adi": "iPhone 17 256 GB Ada Çayı",
+      "en_dusuk_magaza": "Pttavm",
+      "en_dusuk_link": "https://www.pttavm.com/apple-iphone-17-256-gb-ada-cayi-ithalatci-garantili-p-1405486636",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:45:45+00:00"
+    },
+    "k31-14f45e0bea": {
+      "sorgu": "https://www.amazon.com.tr/Samsung-S26Plus-Depolama-Telefonu-%C3%96zelle%C5%9Ftirilmi%C5%9F/dp/B0GP133VCK?pd_rd_w=43XNm&content-id=amzn1.sym.5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_p=5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_r=JQQ3Y1F4H1K4ZE3CCP8T&pd_rd_wg=D33vA&pd_rd_r=e58530de-b5df-4373-adf2-f321b7e121e0&pd_rd_i=B0GP133VCK&ref_=dossier_default_ref_B0GP133VCK",
+      "olusturma": "2026-12-11T10:46:38+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:46:38+00:00",
+          "fiyat": 63499.0,
+          "magaza": "Amazon TR",
+          "site": "Amazon TR"
+        }
+      ],
+      "ad": "Samsung Galaxy S26Plus Siyah, 256GB Depolama, Yapay Zeka Telefonu, 12GB Bellek, Özelleştirilmiş AP, Photo Assist, 50MP Kamera, 4900mAh Pil -% 7 Fırsat 63.499,00 TL 63.499 00 TL Önceki: 68.499,00 TL 68.499,00 TL",
+      "tip": "indirim_sayfasi",
+      "kategori": "Amazon TR Günün Fırsatları",
+      "son_fiyat": 63499.0,
+      "son_urun_adi": "Samsung Galaxy S26Plus Siyah, 256GB Depolama, Yapay Zeka Telefonu, 12GB Bellek, Özelleştirilmiş AP, Photo Assist, 50MP Kamera, 4900mAh Pil -% 7 Fırsat 63.499,00 TL 63.499 00 TL Önceki: 68.499,00 TL 68.499,00 TL",
+      "son_magaza": "Amazon TR",
+      "son_link": "https://www.amazon.com.tr/Samsung-S26Plus-Depolama-Telefonu-%C3%96zelle%C5%9Ftirilmi%C5%9F/dp/B0GP133VCK?pd_rd_w=43XNm&content-id=amzn1.sym.5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_p=5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_r=JQQ3Y1F4H1K4ZE3CCP8T&pd_rd_wg=D33vA&pd_rd_r=e58530de-b5df-4373-adf2-f321b7e121e0&pd_rd_i=B0GP133VCK&ref_=dossier_default_ref_B0GP133VCK",
+      "son_site": "Amazon TR",
+      "son_kontrol": "2026-12-11T11:00:59+00:00",
+      "en_dusuk_fiyat": 63499.0,
+      "en_dusuk_urun_adi": "Samsung Galaxy S26Plus Siyah, 256GB Depolama, Yapay Zeka Telefonu, 12GB Bellek, Özelleştirilmiş AP, Photo Assist, 50MP Kamera, 4900mAh Pil -% 7 Fırsat 63.499,00 TL 63.499 00 TL Önceki: 68.499,00 TL 68.499,00 TL",
+      "en_dusuk_magaza": "Amazon TR",
+      "en_dusuk_link": "https://www.amazon.com.tr/Samsung-S26Plus-Depolama-Telefonu-%C3%96zelle%C5%9Ftirilmi%C5%9F/dp/B0GP133VCK?pd_rd_w=Q4esR&content-id=amzn1.sym.5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_p=5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_r=37S9FTQRBFGC3DADKX7G&pd_rd_wg=qziuW&pd_rd_r=99d78c2d-1ce1-451c-ad06-e8498bc59773&pd_rd_i=B0GP133VCK&ref_=dossier_default_ref_B0GP133VCK",
+      "en_dusuk_site": "Amazon TR",
+      "en_dusuk_tarih": "2026-12-11T10:46:38+00:00",
+      "son_bildirim": "2026-12-11T10:46:39+00:00",
+      "son_bildirim_fiyati": 63499.0
+    },
+    "k31-535e5b257a": {
+      "sorgu": "https://www.amazon.com.tr/Samsung-Depolama-%C3%96zelle%C5%9Ftirilmi%C5%9F-%C4%B0%C5%9Flemci-Versiyonu/dp/B0H99LFZTK?pd_rd_w=43XNm&content-id=amzn1.sym.5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_p=5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_r=JQQ3Y1F4H1K4ZE3CCP8T&pd_rd_wg=D33vA&pd_rd_r=e58530de-b5df-4373-adf2-f321b7e121e0&pd_rd_i=B0H99LFZTK&ref_=dossier_default_ref_B0H99LFZTK",
+      "olusturma": "2026-12-11T10:46:41+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:46:41+00:00",
+          "fiyat": 158799.0,
+          "magaza": "Amazon TR",
+          "site": "Amazon TR"
+        }
+      ],
+      "ad": "Samsung Galaxy Z Fold8 Ultra Grafit Gri, 1 TB Depolama, Özelleştirilmiş İşlemci, 5.000 mAh Pil, Yan Yana Çoklu Ekran, 16 GB RAM, 200 MP Kamera, Now Nudge, Photo Assist (Samsung Türkiye Versiyonu) Fırsat 158.799,00 TL 158.799 00 TL",
+      "tip": "indirim_sayfasi",
+      "kategori": "Amazon TR Günün Fırsatları",
+      "son_fiyat": 158799.0,
+      "son_urun_adi": "Samsung Galaxy Z Fold8 Ultra Grafit Gri, 1 TB Depolama, Özelleştirilmiş İşlemci, 5.000 mAh Pil, Yan Yana Çoklu Ekran, 16 GB RAM, 200 MP Kamera, Now Nudge, Photo Assist (Samsung Türkiye Versiyonu) Fırsat 158.799,00 TL 158.799 00 TL",
+      "son_magaza": "Amazon TR",
+      "son_link": "https://www.amazon.com.tr/Samsung-Depolama-%C3%96zelle%C5%9Ftirilmi%C5%9F-%C4%B0%C5%9Flemci-Versiyonu/dp/B0H99LFZTK?pd_rd_w=43XNm&content-id=amzn1.sym.5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_p=5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_r=JQQ3Y1F4H1K4ZE3CCP8T&pd_rd_wg=D33vA&pd_rd_r=e58530de-b5df-4373-adf2-f321b7e121e0&pd_rd_i=B0H99LFZTK&ref_=dossier_default_ref_B0H99LFZTK",
+      "son_site": "Amazon TR",
+      "son_kontrol": "2026-12-11T11:00:59+00:00",
+      "en_dusuk_fiyat": 158799.0,
+      "en_dusuk_urun_adi": "Samsung Galaxy Z Fold8 Ultra Grafit Gri, 1 TB Depolama, Özelleştirilmiş İşlemci, 5.000 mAh Pil, Yan Yana Çoklu Ekran, 16 GB RAM, 200 MP Kamera, Now Nudge, Photo Assist (Samsung Türkiye Versiyonu) Fırsat 158.799,00 TL 158.799 00 TL",
+      "en_dusuk_magaza": "Amazon TR",
+      "en_dusuk_link": "https://www.amazon.com.tr/Samsung-Depolama-%C3%96zelle%C5%9Ftirilmi%C5%9F-%C4%B0%C5%9Flemci-Versiyonu/dp/B0H99LFZTK?pd_rd_w=Q4esR&content-id=amzn1.sym.5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_p=5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_r=37S9FTQRBFGC3DADKX7G&pd_rd_wg=qziuW&pd_rd_r=99d78c2d-1ce1-451c-ad06-e8498bc59773&pd_rd_i=B0H99LFZTK&ref_=dossier_default_ref_B0H99LFZTK",
+      "en_dusuk_site": "Amazon TR",
+      "en_dusuk_tarih": "2026-12-11T10:46:41+00:00",
+      "son_bildirim": "2026-12-11T10:46:42+00:00",
+      "son_bildirim_fiyati": 158799.0
+    },
+    "15": {
+      "sorgu": "iPhone 17 Pro",
+      "olusturma": "2026-12-11T10:46:59+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:46:59+00:00",
+          "fiyat": 102999.0,
+          "magaza": "Pazarama",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "iPhone 17 Pro",
+      "tip": "kelime",
+      "hedef_fiyat": null,
+      "son_fiyat": 102999.0,
+      "son_urun_adi": "iPhone 17 Pro 256 GB Abis",
+      "son_magaza": "Pazarama",
+      "son_link": "https://www.pazarama.com/apple-iphone-17-pro-256-gb-abis-ithalatci-garantili-p-2991725600034?magaza=unifone",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:09:44+00:00",
+      "en_dusuk_fiyat": 102999.0,
+      "en_dusuk_urun_adi": "iPhone 17 Pro 256 GB Abis",
+      "en_dusuk_magaza": "Pazarama",
+      "en_dusuk_link": "https://www.pazarama.com/apple-iphone-17-pro-256-gb-abis-ithalatci-garantili-p-2991725600034?magaza=unifone",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:46:59+00:00"
+    },
+    "k25-3e74352105": {
+      "sorgu": "https://www.akakce.com/cep-telefonu/en-ucuz-xiaomi-17t-pro-512-gb-mavi-fiyati,1598847550.html",
+      "olusturma": "2026-12-11T10:47:36+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:47:36+00:00",
+          "fiyat": 51499.0,
+          "magaza": "Trendruum.com",
+          "site": "Akakçe"
+        },
+        {
+          "tarih": "2026-12-11T10:59:38+00:00",
+          "fiyat": 51489.0,
+          "magaza": "Pttavm",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Xiaomi 17T Pro 512 GB Mor",
+      "tip": "kategori",
+      "kategori": "Akıllı Telefonlar",
+      "son_fiyat": 51489.0,
+      "son_urun_adi": "Xiaomi 17T Pro 512 GB Mor",
+      "son_magaza": "Pttavm",
+      "son_link": "https://www.pttavm.com/xiaomi-17t-pro-5g-12-gb-512-gb-mor-ithalatci-garantili-p-1587121705",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T10:59:38+00:00",
+      "en_dusuk_fiyat": 51489.0,
+      "en_dusuk_urun_adi": "Xiaomi 17T Pro 512 GB Mor",
+      "en_dusuk_magaza": "Pttavm",
+      "en_dusuk_link": "https://www.pttavm.com/xiaomi-17t-pro-5g-12-gb-512-gb-mor-ithalatci-garantili-p-1587121705",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:59:38+00:00",
+      "son_bildirim": "2026-12-11T10:59:40+00:00",
+      "son_bildirim_fiyati": 51489.0
+    },
+    "k25-f52b82a843": {
+      "sorgu": "https://www.akakce.com/cep-telefonu/en-ucuz-xiaomi-17t-pro-512-gb-mor-fiyati,1598847540.html",
+      "olusturma": "2026-12-11T10:47:39+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:47:39+00:00",
+          "fiyat": 51499.0,
+          "magaza": "Trendruum.com",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Xiaomi 17T Pro 512 GB Mavi",
+      "tip": "kategori",
+      "kategori": "Akıllı Telefonlar",
+      "son_fiyat": 51499.0,
+      "son_urun_adi": "Xiaomi 17T Pro 512 GB Mavi",
+      "son_magaza": "Trendruum.com",
+      "son_link": "https://www.trendruum.com/urunler/xiaomi-17t-pro-512gb-12-gb-ram-mavi-ithalatci-garantili-1989689?utm_source=akakce&utm_medium=comparison",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T10:59:44+00:00",
+      "en_dusuk_fiyat": 51499.0,
+      "en_dusuk_urun_adi": "Xiaomi 17T Pro 512 GB Mavi",
+      "en_dusuk_magaza": "Trendruum.com",
+      "en_dusuk_link": "https://www.trendruum.com/urunler/xiaomi-17t-pro-512gb-12-gb-ram-mavi-ithalatci-garantili-1989689?utm_source=akakce&utm_medium=comparison",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:47:39+00:00",
+      "son_bildirim": "2026-12-11T10:47:41+00:00",
+      "son_bildirim_fiyati": 51499.0
+    },
+    "k25-51d883752f": {
+      "sorgu": "https://www.akakce.com/cep-telefonu/en-ucuz-samsung-galaxy-s26-plus-fiyati,1270106267.html",
+      "olusturma": "2026-12-11T10:47:44+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:47:44+00:00",
+          "fiyat": 63499.0,
+          "magaza": "Amazon Türkiye",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Samsung Galaxy S26 Plus 256 GB Beyaz",
+      "tip": "kategori",
+      "kategori": "Akıllı Telefonlar",
+      "son_fiyat": 63499.0,
+      "son_urun_adi": "Samsung Galaxy S26 Plus 256 GB Beyaz",
+      "son_magaza": "Amazon Türkiye",
+      "son_link": "https://www.amazon.com.tr/dp/B0GP1TCB7L?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T10:59:46+00:00",
+      "en_dusuk_fiyat": 63499.0,
+      "en_dusuk_urun_adi": "Samsung Galaxy S26 Plus 256 GB Beyaz",
+      "en_dusuk_magaza": "Amazon Türkiye",
+      "en_dusuk_link": "https://www.amazon.com.tr/dp/B0GP1TCB7L?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:47:44+00:00",
+      "son_bildirim": "2026-12-11T10:47:44+00:00",
+      "son_bildirim_fiyati": 63499.0
+    },
+    "k26-3c85c228f3": {
+      "sorgu": "https://www.akakce.com/bluetooth-kulaklik/en-ucuz-jbl-tune-530bt-siyah-kulak-ustu-fiyati,1435159838.html",
+      "olusturma": "2026-12-11T10:47:50+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:47:50+00:00",
+          "fiyat": 1399.0,
+          "magaza": "Teknosa",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "JBL Tune 530BT Bej Kulak Üstü Bluetooth Kulaklık",
+      "tip": "kategori",
+      "kategori": "Bluetooth Kulaklıklar",
+      "son_fiyat": 1399.0,
+      "son_urun_adi": "JBL Tune 530BT Bej Kulak Üstü Bluetooth Kulaklık",
+      "son_magaza": "Teknosa",
+      "son_link": "https://www.teknosa.com/jbl-tune-530bt-multi-connect-wireless-kulaklik-bej-p-100000061424?shopId=teknosa",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T10:59:52+00:00",
+      "en_dusuk_fiyat": 1399.0,
+      "en_dusuk_urun_adi": "JBL Tune 530BT Bej Kulak Üstü Bluetooth Kulaklık",
+      "en_dusuk_magaza": "Teknosa",
+      "en_dusuk_link": "https://www.teknosa.com/jbl-tune-530bt-multi-connect-wireless-kulaklik-bej-p-100000061424?shopId=teknosa",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:47:50+00:00",
+      "son_bildirim": "2026-12-11T10:47:58+00:00",
+      "son_bildirim_fiyati": 1399.0
+    },
+    "k26-ae250a06ce": {
+      "sorgu": "https://www.akakce.com/bluetooth-kulaklik/en-ucuz-anker-soundcore-v20i-tws-kulak-ici-fiyati,904690516.html",
+      "olusturma": "2026-12-11T10:48:02+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:48:02+00:00",
+          "fiyat": 1899.75,
+          "magaza": "Trendyol",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Anker SoundCore V20i TWS Beyaz Open Ear Bluetooth Kulaklık",
+      "tip": "kategori",
+      "kategori": "Bluetooth Kulaklıklar",
+      "son_fiyat": 1899.75,
+      "son_urun_adi": "Anker SoundCore V20i TWS Beyaz Open Ear Bluetooth Kulaklık",
+      "son_magaza": "Trendyol",
+      "son_link": "https://www.trendyol.com/anker/soundcore-v20i-bluetooth-kulaklik-acik-kulak-teknolojisi-beyaz-a3876-p-890175675?merchantId=1211321",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T10:59:54+00:00",
+      "en_dusuk_fiyat": 1899.75,
+      "en_dusuk_urun_adi": "Anker SoundCore V20i TWS Beyaz Open Ear Bluetooth Kulaklık",
+      "en_dusuk_magaza": "Trendyol",
+      "en_dusuk_link": "https://www.trendyol.com/anker/soundcore-v20i-bluetooth-kulaklik-acik-kulak-teknolojisi-beyaz-a3876-p-890175675?merchantId=1211321",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:48:02+00:00",
+      "son_bildirim": "2026-12-11T10:48:04+00:00",
+      "son_bildirim_fiyati": 1899.75
+    },
+    "k23-591396c716": {
+      "sorgu": "https://www.akakce.com/ekran-karti/en-ucuz-asus-rx-9060-xt-dual-dual-rx9060xt-16g-128-bit-gddr6-16-gb-fiyati,1139273116.html",
+      "olusturma": "2026-12-11T10:48:23+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:48:23+00:00",
+          "fiyat": 44789.68,
+          "magaza": "Amazon Türkiye",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Asus RX 9060 XT Dual DUAL-RX9060XT-16G 128 Bit GDDR6 16 GB Ekran Kartı",
+      "tip": "kategori",
+      "kategori": "Ekran Kartları",
+      "son_fiyat": 44789.68,
+      "son_urun_adi": "Asus RX 9060 XT Dual DUAL-RX9060XT-16G 128 Bit GDDR6 16 GB Ekran Kartı",
+      "son_magaza": "Amazon Türkiye",
+      "son_link": "https://www.amazon.com.tr/dp/B0BYZFH47F?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T10:59:30+00:00",
+      "en_dusuk_fiyat": 44789.68,
+      "en_dusuk_urun_adi": "Asus RX 9060 XT Dual DUAL-RX9060XT-16G 128 Bit GDDR6 16 GB Ekran Kartı",
+      "en_dusuk_magaza": "Amazon Türkiye",
+      "en_dusuk_link": "https://www.amazon.com.tr/dp/B0BYZFH47F?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:48:23+00:00",
+      "son_bildirim": "2026-12-11T10:48:24+00:00",
+      "son_bildirim_fiyati": 44789.68
+    },
+    "k26-4e10e02ca0": {
+      "sorgu": "https://www.akakce.com/bluetooth-kulaklik/en-ucuz-honor-earbuds-4-tws-anc-kulak-ici-fiyati,1228331752.html",
+      "olusturma": "2026-12-11T10:48:38+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:48:38+00:00",
+          "fiyat": 1999.0,
+          "magaza": "Hepsiburada/HONOR TÜRKİYE",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Honor Earbuds 4 TWS ANC Kulak İçi Bluetooth Kulaklık",
+      "tip": "kategori",
+      "kategori": "Bluetooth Kulaklıklar",
+      "son_fiyat": 1999.0,
+      "son_urun_adi": "Honor Earbuds 4 TWS ANC Kulak İçi Bluetooth Kulaklık",
+      "son_magaza": "Trendyol/HONOR Türkiye",
+      "son_link": "https://www.trendyol.com/honor/earbuds-4-tws-anc-kulak-ici-bluetooth-kulaklik-p-1146597996?merchantId=107638",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T10:59:56+00:00",
+      "en_dusuk_fiyat": 1999.0,
+      "en_dusuk_urun_adi": "Honor Earbuds 4 TWS ANC Kulak İçi Bluetooth Kulaklık",
+      "en_dusuk_magaza": "Hepsiburada/HONOR TÜRKİYE",
+      "en_dusuk_link": "https://www.hepsiburada.com/honor-earbuds-4-anc-kulak-ici-bluetooth-kulaklik-beyaz-p-HBCV0000R7AL4M?magaza=HONOR%20T%C3%9CRK%C4%B0YE",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:48:38+00:00",
+      "son_bildirim": "2026-12-11T10:48:39+00:00",
+      "son_bildirim_fiyati": 1999.0
+    },
+    "k28-7cd5696b7b": {
+      "sorgu": "https://www.akakce.com/ssd/en-ucuz-msi-1-tb-spatium-m461-m-2-pci-express-4-0-fiyati,401633724.html",
+      "olusturma": "2026-12-11T10:48:49+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:48:49+00:00",
+          "fiyat": 9020.07,
+          "magaza": "Amazon Türkiye/Magıc Teknolojı",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "MSI Spatium M461 PCI-Express 4.0 1 TB M.2 SSD",
+      "tip": "kategori",
+      "kategori": "M.2 SSD",
+      "son_fiyat": 9020.07,
+      "son_urun_adi": "MSI Spatium M461 PCI-Express 4.0 1 TB M.2 SSD",
+      "son_magaza": "Amazon Türkiye/Magıc Teknolojı",
+      "son_link": "https://www.amazon.com.tr/dp/B0BTPFKTT1?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:00:09+00:00",
+      "en_dusuk_fiyat": 9020.07,
+      "en_dusuk_urun_adi": "MSI Spatium M461 PCI-Express 4.0 1 TB M.2 SSD",
+      "en_dusuk_magaza": "Amazon Türkiye/Magıc Teknolojı",
+      "en_dusuk_link": "https://www.amazon.com.tr/dp/B0BTPFKTT1?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:48:49+00:00",
+      "son_bildirim": "2026-12-11T10:48:50+00:00",
+      "son_bildirim_fiyati": 9020.07
+    },
+    "k29-5e84e5661f": {
+      "sorgu": "https://www.akakce.com/akilli-saat/en-ucuz-samsung-galaxy-watch-ultra-2-titanyum-gri-fiyati,1652426065.html",
+      "olusturma": "2026-12-11T10:48:56+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:48:56+00:00",
+          "fiyat": 34199.0,
+          "magaza": "Amazon Türkiye",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Samsung Galaxy Watch Ultra 2 Titanyum Akıllı Saat",
+      "tip": "kategori",
+      "kategori": "Akıllı Saatler",
+      "son_fiyat": 34199.0,
+      "son_urun_adi": "Samsung Galaxy Watch Ultra 2 Titanyum Akıllı Saat",
+      "son_magaza": "Amazon Türkiye",
+      "son_link": "https://www.amazon.com.tr/dp/B0H99R7M28?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:00:14+00:00",
+      "en_dusuk_fiyat": 34199.0,
+      "en_dusuk_urun_adi": "Samsung Galaxy Watch Ultra 2 Titanyum Akıllı Saat",
+      "en_dusuk_magaza": "Amazon Türkiye",
+      "en_dusuk_link": "https://www.amazon.com.tr/dp/B0H99R7M28?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:48:56+00:00",
+      "son_bildirim": "2026-12-11T10:48:58+00:00",
+      "son_bildirim_fiyati": 34199.0
+    },
+    "k29-f91b7b570b": {
+      "sorgu": "https://www.akakce.com/akilli-saat/en-ucuz-samsung-galaxy-watch-ultra-2-titanyum-fiyati,1652426064.html",
+      "olusturma": "2026-12-11T10:49:01+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:49:01+00:00",
+          "fiyat": 31990.0,
+          "magaza": "Amazon Türkiye",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Samsung Galaxy Watch Ultra 2 Titanyum Gri Akıllı Saat",
+      "tip": "kategori",
+      "kategori": "Akıllı Saatler",
+      "son_fiyat": 31990.0,
+      "son_urun_adi": "Samsung Galaxy Watch Ultra 2 Titanyum Gri Akıllı Saat",
+      "son_magaza": "Amazon Türkiye",
+      "son_link": "https://www.amazon.com.tr/dp/B0H99V1GMP?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:00:15+00:00",
+      "en_dusuk_fiyat": 31990.0,
+      "en_dusuk_urun_adi": "Samsung Galaxy Watch Ultra 2 Titanyum Gri Akıllı Saat",
+      "en_dusuk_magaza": "Amazon Türkiye",
+      "en_dusuk_link": "https://www.amazon.com.tr/dp/B0H99V1GMP?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:49:01+00:00",
+      "son_bildirim": "2026-12-11T10:49:02+00:00",
+      "son_bildirim_fiyati": 31990.0
+    },
+    "k29-a876532f77": {
+      "sorgu": "https://www.akakce.com/akilli-saat/en-ucuz-tcl-movetime-mt42-family-akilli-cocuk-saati-mavi-fiyati,1425516471.html",
+      "olusturma": "2026-12-11T10:49:05+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:49:05+00:00",
+          "fiyat": 6497.0,
+          "magaza": "Teknosa",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "TCL MoveTime MT42 Family Pembe Akıllı Çocuk Saati",
+      "tip": "kategori",
+      "kategori": "Akıllı Saatler",
+      "son_fiyat": 6497.0,
+      "son_urun_adi": "TCL MoveTime MT42 Family Pembe Akıllı Çocuk Saati",
+      "son_magaza": "Teknosa",
+      "son_link": "https://www.teknosa.com/tcl-mt42x-movetime-family-akilli-saat-pembe-p-145061426?shopId=teknosa",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:00:17+00:00",
+      "en_dusuk_fiyat": 6497.0,
+      "en_dusuk_urun_adi": "TCL MoveTime MT42 Family Pembe Akıllı Çocuk Saati",
+      "en_dusuk_magaza": "Teknosa",
+      "en_dusuk_link": "https://www.teknosa.com/tcl-mt42x-movetime-family-akilli-saat-pembe-p-145061426?shopId=teknosa",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:49:05+00:00",
+      "son_bildirim": "2026-12-11T10:49:06+00:00",
+      "son_bildirim_fiyati": 6497.0
+    },
+    "k30-04b281c754": {
+      "sorgu": "https://www.akakce.com/ram/en-ucuz-xpg-lancer-blade-16-gb-5600-mhz-cl46-ax5u5600c4616g-slabbk-ddr5-fiyati,542786807.html",
+      "olusturma": "2026-12-11T10:49:13+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:49:13+00:00",
+          "fiyat": 15199.05,
+          "magaza": "idefix/Gamer Bilişim",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "XPG Lancer Blade 16 GB 5600 MHz CL46 AX5U5600C4616G-SLABBK DDR5 Ram",
+      "tip": "indirim_sayfasi",
+      "kategori": "Akakçe İndirimli Ürünler",
+      "son_fiyat": 15199.05,
+      "son_urun_adi": "XPG Lancer Blade 16 GB 5600 MHz CL46 AX5U5600C4616G-SLABBK DDR5 Ram",
+      "son_magaza": "idefix/Gamer Bilişim",
+      "son_link": "https://www.idefix.com/adata-ax5u5600c4616g-slabbk-16gb-tek-parca-5600mhz-ddr5-xpg-lancer-black-pc-bellek-p-2020084?vendorId=5612",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:00:26+00:00",
+      "en_dusuk_fiyat": 15199.05,
+      "en_dusuk_urun_adi": "XPG Lancer Blade 16 GB 5600 MHz CL46 AX5U5600C4616G-SLABBK DDR5 Ram",
+      "en_dusuk_magaza": "idefix/Gamer Bilişim",
+      "en_dusuk_link": "https://www.idefix.com/adata-ax5u5600c4616g-slabbk-16gb-tek-parca-5600mhz-ddr5-xpg-lancer-black-pc-bellek-p-2020084?vendorId=5612",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:49:13+00:00",
+      "son_bildirim": "2026-12-11T10:49:14+00:00",
+      "son_bildirim_fiyati": 15199.05
+    },
+    "k31-67c840c879": {
+      "sorgu": "https://www.amazon.com.tr/TP-Link-Tapo-C211-G%C3%BCvenli%C4%9Fi-Kameras%C4%B1/dp/B0CHFG8XBZ?pd_rd_w=43XNm&content-id=amzn1.sym.5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_p=5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_r=JQQ3Y1F4H1K4ZE3CCP8T&pd_rd_wg=D33vA&pd_rd_r=e58530de-b5df-4373-adf2-f321b7e121e0&pd_rd_i=B0CHFG8XBZ&ref_=dossier_default_ref_B0CHFG8XBZ",
+      "olusturma": "2026-12-11T10:49:44+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:49:44+00:00",
+          "fiyat": 999.0,
+          "magaza": "Amazon TR",
+          "site": "Amazon TR"
+        }
+      ],
+      "ad": "Tapo TP-Link C211 2K 3MP Yatay ve Dikey Ev Güvenliği Wi-Fi Kamerası 365 günün en düşük fiyatı 999,00 TL 999 00 TL",
+      "tip": "indirim_sayfasi",
+      "kategori": "Amazon TR Günün Fırsatları",
+      "son_fiyat": 999.0,
+      "son_urun_adi": "Tapo TP-Link C211 2K 3MP Yatay ve Dikey Ev Güvenliği Wi-Fi Kamerası 365 günün en düşük fiyatı 999,00 TL 999 00 TL",
+      "son_magaza": "Amazon TR",
+      "son_link": "https://www.amazon.com.tr/TP-Link-Tapo-C211-G%C3%BCvenli%C4%9Fi-Kameras%C4%B1/dp/B0CHFG8XBZ?pd_rd_w=43XNm&content-id=amzn1.sym.5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_p=5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_r=JQQ3Y1F4H1K4ZE3CCP8T&pd_rd_wg=D33vA&pd_rd_r=e58530de-b5df-4373-adf2-f321b7e121e0&pd_rd_i=B0CHFG8XBZ&ref_=dossier_default_ref_B0CHFG8XBZ",
+      "son_site": "Amazon TR",
+      "son_kontrol": "2026-12-11T11:00:59+00:00",
+      "en_dusuk_fiyat": 999.0,
+      "en_dusuk_urun_adi": "Tapo TP-Link C211 2K 3MP Yatay ve Dikey Ev Güvenliği Wi-Fi Kamerası 365 günün en düşük fiyatı 999,00 TL 999 00 TL",
+      "en_dusuk_magaza": "Amazon TR",
+      "en_dusuk_link": "https://www.amazon.com.tr/TP-Link-Tapo-C211-G%C3%BCvenli%C4%9Fi-Kameras%C4%B1/dp/B0CHFG8XBZ?pd_rd_w=n5Tmj&content-id=amzn1.sym.5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_p=5848046d-0c5d-47e7-a878-2f871db37264&pf_rd_r=2Q3HMKG219G53EY5HVRV&pd_rd_wg=eB55h&pd_rd_r=05730506-a10a-488e-a0a2-2588a2cb21ac&pd_rd_i=B0CHFG8XBZ&ref_=dossier_default_ref_B0CHFG8XBZ",
+      "en_dusuk_site": "Amazon TR",
+      "en_dusuk_tarih": "2026-12-11T10:49:44+00:00",
+      "son_bildirim": "2026-12-11T10:49:45+00:00",
+      "son_bildirim_fiyati": 999.0
+    },
+    "32": {
+      "sorgu": "https://www.akakce.com/cep-telefonu/en-ucuz-samsung-galaxy-s26-plus-fiyati,1270106267.html",
+      "olusturma": "2026-12-11T10:57:37+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:57:37+00:00",
+          "fiyat": 63499.0,
+          "magaza": "Amazon Türkiye",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Samsung Galaxy S26 Plus 256 GB",
+      "tip": "url",
+      "hedef_fiyat": null,
+      "son_fiyat": 63499.0,
+      "son_urun_adi": "Samsung Galaxy S26 Plus 256 GB Beyaz",
+      "son_magaza": "Amazon Türkiye",
+      "son_link": "https://www.amazon.com.tr/dp/B0GP1TCB7L?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:01:55+00:00",
+      "en_dusuk_fiyat": 63499.0,
+      "en_dusuk_urun_adi": "Samsung Galaxy S26 Plus 256 GB Beyaz",
+      "en_dusuk_magaza": "Amazon Türkiye",
+      "en_dusuk_link": "https://www.amazon.com.tr/dp/B0GP1TCB7L?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:57:37+00:00"
+    },
+    "33": {
+      "sorgu": "https://www.akakce.com/cep-telefonu/en-ucuz-samsung-galaxy-s25-256-gb-gumus-fiyati,917789092.html",
+      "olusturma": "2026-12-11T10:57:45+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T10:57:45+00:00",
+          "fiyat": 51799.0,
+          "magaza": "A101",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "Samsung Galaxy S25 256 GB Gümüş",
+      "tip": "url",
+      "hedef_fiyat": null,
+      "son_fiyat": 51799.0,
+      "son_urun_adi": "Samsung Galaxy S25 256 GB Buz Mavisi",
+      "son_magaza": "A101",
+      "son_link": "https://www.a101.com.tr/elektronik/samsung-galaxy-s25-256-gb-12-gb-ram-cep-telefonu-buz-mavisi_p-26057511",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:02:00+00:00",
+      "en_dusuk_fiyat": 51799.0,
+      "en_dusuk_urun_adi": "Samsung Galaxy S25 256 GB Buz Mavisi",
+      "en_dusuk_magaza": "A101",
+      "en_dusuk_link": "https://www.a101.com.tr/elektronik/samsung-galaxy-s25-256-gb-12-gb-ram-cep-telefonu-buz-mavisi_p-26057511",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T10:57:45+00:00"
+    },
+    "17": {
+      "sorgu": "iPhone 16 Pro",
+      "olusturma": "2026-12-11T11:12:22+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T11:12:22+00:00",
+          "fiyat": 72499.0,
+          "magaza": "Akakçe",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "iPhone 16 Pro",
+      "tip": "kelime",
+      "hedef_fiyat": null,
+      "son_fiyat": 72499.0,
+      "son_urun_adi": "iPhone 16 Pro 256 GB Çöl Titanyum",
+      "son_magaza": "Akakçe",
+      "son_link": "https://www.akakce.com/cep-telefonu/en-ucuz-iphone-16-pro-256-gb-col-titanyum-fiyati,760880873.html",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:12:22+00:00",
+      "en_dusuk_fiyat": 72499.0,
+      "en_dusuk_urun_adi": "iPhone 16 Pro 256 GB Çöl Titanyum",
+      "en_dusuk_magaza": "Akakçe",
+      "en_dusuk_link": "https://www.akakce.com/cep-telefonu/en-ucuz-iphone-16-pro-256-gb-col-titanyum-fiyati,760880873.html",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T11:12:22+00:00"
+    },
+    "18": {
+      "sorgu": "iPhone 16",
+      "olusturma": "2026-12-11T11:13:32+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T11:13:32+00:00",
+          "fiyat": 72999.0,
+          "magaza": "Amazon Türkiye",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "iPhone 16",
+      "tip": "kelime",
+      "hedef_fiyat": null,
+      "son_fiyat": 72999.0,
+      "son_urun_adi": "iPhone 16 128 GB Beyaz",
+      "son_magaza": "Amazon Türkiye",
+      "son_link": "https://www.amazon.com.tr/dp/B0DGJJPYGP?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:13:32+00:00",
+      "en_dusuk_fiyat": 72999.0,
+      "en_dusuk_urun_adi": "iPhone 16 128 GB Beyaz",
+      "en_dusuk_magaza": "Amazon Türkiye",
+      "en_dusuk_link": "https://www.amazon.com.tr/dp/B0DGJJPYGP?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T11:13:32+00:00"
+    },
+    "19": {
+      "sorgu": "iPhone 15 Pro Max",
+      "olusturma": "2026-12-11T11:14:46+00:00",
+      "gecmis": [
+        {
+          "tarih": "2026-12-11T11:14:46+00:00",
+          "fiyat": 66590.02,
+          "magaza": "Akakçe",
+          "site": "Akakçe"
+        }
+      ],
+      "ad": "iPhone 15 Pro Max",
+      "tip": "kelime",
+      "hedef_fiyat": null,
+      "son_fiyat": 66590.02,
+      "son_urun_adi": "iPhone 15 Pro Max 256 GB Natürel Titanyum",
+      "son_magaza": "Akakçe",
+      "son_link": "https://www.akakce.com/cep-telefonu/en-ucuz-iphone-15-pro-max-256-gb-naturel-titanyum-fiyati,282764371.html",
+      "son_site": "Akakçe",
+      "son_kontrol": "2026-12-11T11:14:46+00:00",
+      "en_dusuk_fiyat": 66590.02,
+      "en_dusuk_urun_adi": "iPhone 15 Pro Max 256 GB Natürel Titanyum",
+      "en_dusuk_magaza": "Akakçe",
+      "en_dusuk_link": "https://www.akakce.com/cep-telefonu/en-ucuz-iphone-15-pro-max-256-gb-naturel-titanyum-fiyati,282764371.html",
+      "en_dusuk_site": "Akakçe",
+      "en_dusuk_tarih": "2026-12-11T11:14:46+00:00"
+    }
+  }
+}

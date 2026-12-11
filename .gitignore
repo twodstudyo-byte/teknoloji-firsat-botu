@@ -1,0 +1,28 @@
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Playwright / işletim sistemi
+playwright-report/
+test-results/
+*.log
+*.err
+logs/
+.DS_Store
+Thumbs.db
+
+# NOT: takip_listesi.json ve fiyat_gecmisi.json BİLİNÇLİ OLARAK
+# ignore edilmez. Fiyat geçmişi GitHub Actions tarafından repoya
+# kaydedileceği için bu dosyalar sürüm kontrolünde kalmalıdır.
+!takip_listesi.json
+!fiyat_gecmisi.json
