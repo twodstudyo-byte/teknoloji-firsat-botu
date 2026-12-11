@@ -177,6 +177,33 @@ workflow dosyasını repo köküne kopyalayın.
 Zamanlanmış workflow'lar yalnızca varsayılan dalda çalışır; değişiklikleri
 `main`/`master` dalına push edin.
 
+## Render.com (ücretsiz Web Service) üzerinde 7/24 çalıştırma
+
+`render_runner.py` Telegram botunu (komut dinleyici + canlı akış) bir
+thread'de çalıştırır ve Render'ın istediği HTTP sunucusunu `PORT`
+üzerinden sunar (`/` ve `/health` adresleri `Bot Aktif` döner).
+
+1. [render.com](https://render.com) hesabınızla GitHub'ı bağlayın.
+2. **New → Web Service** deyip bu repoyu (`teknoloji-firsat-botu`) seçin
+   (veya **New → Blueprint** ile kökteki `render.yaml` dosyasını kullanın).
+3. Ayarlar:
+   - Build Command: `./render-build.sh`
+   - Start Command: `python render_runner.py`
+   - Plan: **Free**
+4. **Environment** bölümüne ekleyin: `TELEGRAM_BOT_TOKEN`,
+   `TELEGRAM_CHAT_ID`, `GROQ_API_KEY` (değerleri `.env` dosyasındaki gibi).
+   `PORT` değişkenini Render otomatik atar, elle yazmayın.
+5. Servis açılınca adres `https://<servis>.onrender.com/` olur;
+   tarayıcıda `Bot Aktif` görmelisiniz.
+
+> **Ücretsiz katman notu:** Render ücretsiz Web Service, 15 dakika
+> hareketsizlikte uyur. Uyumaması için ücretsiz bir harici ping
+> hizmetiyle (UptimeRobot gibi) her 5 dakikada bir kök adresi
+> (`https://<servis>.onrender.com/`) çağırın. Chromium bellek kullanımı
+> nedeniyle servis yeniden başlarsa bot döngüsü otomatik yeniden ayağa
+> kalkar. Aynı anda yerel makinedeki botu da çalıştırmayın; aynı
+> fırsat iki kez gelebilir.
+
 ## Dosyalar
 
 | Dosya | Görev |
@@ -191,6 +218,9 @@ Zamanlanmış workflow'lar yalnızca varsayılan dalda çalışır; değişiklik
 | `takip_listesi.json` | Takip edilen ürünler/kelimeler |
 | `fiyat_gecmisi.json` | Fiyat geçmişi ve en düşük fiyat kayıtları |
 | `trend_durumu.json` | Trend kontrol zamanı ve daha önce eklenen trend ürünler |
+| `render_runner.py` | Render giriş noktası: bot thread'i + Flask sağlık sunucusu |
+| `render-build.sh` | Render build komutu (pip + Playwright Chromium) |
+| `render.yaml` | Render Blueprint tanımı (isteğe bağlı tek tık kurulum) |
 
 ## Notlar ve sınırlar
 
