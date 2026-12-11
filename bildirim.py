@@ -63,7 +63,12 @@ def telegram_gonder(mesaj: str, chat_id: str | None = None, sessiz: bool = False
     return sonuc
 
 
-def _tek_gonder(mesaj: str, chat_id: str | None = None, sessiz: bool = False) -> bool:
+def _tek_gonder(
+    mesaj: str,
+    chat_id: str | None = None,
+    sessiz: bool = False,
+    reply_markup: dict | None = None,
+) -> bool:
     if not TELEGRAM_BOT_TOKEN:
         log("UYARI: TELEGRAM_BOT_TOKEN yok; bildirim gönderilemedi.")
         return False
@@ -71,16 +76,19 @@ def _tek_gonder(mesaj: str, chat_id: str | None = None, sessiz: bool = False) ->
     if not hedef:
         log("UYARI: TELEGRAM_CHAT_ID yok; bildirim gönderilemedi.")
         return False
+    yuk = {
+        "chat_id": hedef,
+        "text": mesaj,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": False,
+        "disable_notification": sessiz,
+    }
+    if reply_markup:
+        yuk["reply_markup"] = reply_markup
     try:
         yanit = requests.post(
             API.format(token=TELEGRAM_BOT_TOKEN, metot="sendMessage"),
-            json={
-                "chat_id": hedef,
-                "text": mesaj,
-                "parse_mode": "HTML",
-                "disable_web_page_preview": False,
-                "disable_notification": sessiz,
-            },
+            json=yuk,
             timeout=25,
         )
         if yanit.status_code == 200 and yanit.json().get("ok"):
@@ -115,7 +123,7 @@ def aktif_abone_idleri(simidi: datetime | None = None) -> list[str]:
     return idler
 
 
-def abonelere_gonder(mesaj: str) -> bool:
+def abonelere_gonder(mesaj: str, link: str | None = None) -> bool:
     """
     Fırsat kartını admin + VIP kanal + tüm aktif abonelere gönderir.
     Alıcılar arası 1,5-2 sn bekleme flood korumasını sağlar.
@@ -129,9 +137,12 @@ def abonelere_gonder(mesaj: str) -> bool:
     if not alicilar:
         log("UYARI: Bildirim alıcısı yok (chat/abone tanımlı değil).")
         return False
+    markup = None
+    if link:
+        markup = {"inline_keyboard": [[{"text": "🛒 Hemen Satın Al", "url": link}]]}
     sonuc = False
     for sira, hedef in enumerate(alicilar):
-        if _tek_gonder(mesaj, chat_id=hedef):
+        if _tek_gonder(mesaj, chat_id=hedef, reply_markup=markup):
             sonuc = True
         if sira < len(alicilar) - 1:
             time.sleep(random.uniform(1.5, 2.0))
@@ -165,7 +176,7 @@ def indirim_mesaji(
             f"💰 <b>Tahmini Al-Sat Kârı:</b> +{tl_formatla(kar)} (%{oran_metni} Avantaj)",
             f"🏪 <b>Mağaza:</b> {_kacis(urun.magaza or urun.site)}",
             "",
-            f'🔗 <a href="{_kacis(urun.link)}"><b>Hızlı Alım Linki</b></a>',
+            f'🔗 <a href="{_kacis(urun.link)}"><b>🛒 Hemen Satın Al</b></a>',
             f"🕒 {datetime.now().strftime('%d.%m.%Y %H:%M')}",
         ]
         return "\n".join(satirlar)

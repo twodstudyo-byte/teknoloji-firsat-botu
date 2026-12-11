@@ -138,6 +138,13 @@ S23/S24 Ultra/A55/A35, Xiaomi Redmi Note 13 Pro/14, Poco X7 Pro/F6.
   `/aboneler`. Not: Render'da `aboneler.json` kalıcı disk olmadığı
   için redeploy'da sıfırlanabilir; kalıcı kanal için `VIP_KANAL_ID`
   ortam değişkenini kullanın.
+- **2. El & Takas Eksperi (`/hesapla`):** Abone cihaz bilgisini
+  doğrudan yazar (örn. `iPhone 13 128GB pil 84 ekran değişen var`);
+  bot takip geçmişindeki sıfır dip fiyattan esnaf alış / vitrin
+  satış / net kâr tablosu ve kontrol listesi sunar.
+- **İlan Üretici (`/ilan`):** `/ilan iPhone 14 Pro 256GB Mor pil 90
+  kutulu hatasız TR 48.500 TL` komutu Sahibinden/Dolap başlığı +
+  açıklaması ve Instagram/WhatsApp satış metni üretir.
 
 Son token TL eki, ondalık ayraç veya 10.000+ değer taşıyorsa hedef fiyat
 sayılır. Böylece "RTX 4070" gibi model numaraları yanlışlıkla hedef olmaz.

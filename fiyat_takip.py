@@ -21,7 +21,7 @@ import time
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 
-from ai_filtre import ai_ile_filtrele, garanti_tahmini, supheli_mi
+from ai_filtre import GARANTI_BELIRSIZ, ai_ile_filtrele, garanti_tahmini, supheli_mi
 from ayarlar import (
     B2B_MIN_AVANTAJ_ORANI,
     B2B_MIN_KAR_TL,
@@ -294,7 +294,7 @@ def _bildirim_gonder(
         yuksek=yuksek,
         piyasa_ort=piyasa_ort,
     )
-    if abonelere_gonder(mesaj):
+    if abonelere_gonder(mesaj, link=urun.link):
         kayit["son_bildirim"] = simdi()
         kayit["son_bildirim_fiyati"] = urun.fiyat
         gecmis["urunler"][str(item["id"])] = kayit
@@ -333,6 +333,7 @@ def _kategori_urun_gonder(item: dict, aday: dict, bildir: bool = True) -> bool:
 
     anahtar = _kategori_anahtari(item, aday)
     urun, _not = _zenginlestir(urun)
+    urun.garanti = urun.garanti or garanti_tahmini(urun.baslik)
     dusus = float(aday.get("dusus") or 0)
 
     gecmis = fiyat_gecmisi_oku()
@@ -369,6 +370,11 @@ def _kategori_urun_gonder(item: dict, aday: dict, bildir: bool = True) -> bool:
             gonder = True
             if 0 < dusus < 100:
                 eski = urun.fiyat / (1.0 - dusus / 100.0)
+
+    # Garanti kapısı (kategori): TR distribütör veya açık ithalatçı
+    # garantili olmayan cihaz B2B akışına girmez.
+    if urun.garanti == GARANTI_BELIRSIZ:
+        gonder = False
 
     # B2B kapısı (kategori): piyasa göstergesi Akakçe teklif ortalaması,
     # adayın piyasa_ort alanı veya düşüş öncesi fiyattır.
@@ -423,7 +429,7 @@ def _kategori_urun_gonder(item: dict, aday: dict, bildir: bool = True) -> bool:
         mesaj = indirim_mesaji(
             urun, eski, oran, yeni_dip=bool(prev), yuksek=yuksek, piyasa_ort=piyasa_ort
         )
-        if abonelere_gonder(mesaj):
+        if abonelere_gonder(mesaj, link=urun.link):
             kayit["son_bildirim"] = simdi()
             kayit["son_bildirim_fiyati"] = urun.fiyat
             gonderildi = True

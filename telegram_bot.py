@@ -75,6 +75,8 @@ def yardim_metni() -> str:
         "• <code>/abone_ekle &lt;telegram_id&gt; &lt;gun&gt;</code> — telefoncu abonesi ekle (admin)\n"
         "• <code>/abone_sil &lt;telegram_id&gt;</code> — abone erişimini kapat (admin)\n"
         "• <code>/aboneler</code> — aktif aboneler ve kalan günler (admin)\n"
+        "• <code>/hesapla iPhone 13 128GB pil 84 ekran değişen var</code> — 2. el/takas fiyatı (aboneler)\n"
+        "• <code>/ilan iPhone 14 Pro 256GB pil 90 hatasız TR 48.500 TL</code> — hazır ilan metinleri (aboneler)\n"
         "• <code>/durum</code> — bot ve canlı akış durumu\n\n"
         "📬 Bulunan her fırsat, liste beklemeden <b>tek tek</b> mesaj olarak gelir "
         "(aynı ürün aynı fiyattan tekrar atılmaz).\n\n"
@@ -393,6 +395,16 @@ def komut_abone_ekle(metin: str) -> str:
         }
     )
     json_yaz(ABONELER_DOSYASI, liste)
+    telegram_gonder(
+        "👋 <b>EsnafCep Pro'ya hoş geldiniz!</b>\n\n"
+        "📱 Sıfır cihaz al-sat fırsatları anında burada olacak.\n"
+        "🧮 2. el / takas için cihaz bilgisini doğrudan yazın "
+        "(örn. <i>iPhone 13 128GB pil 84 ekran değişen var</i>) "
+        "veya <code>/hesapla ...</code> kullanın.\n"
+        "📣 İlan için: <code>/ilan iPhone 14 Pro 256GB pil 90 hatasız TR 48.500 TL</code>\n"
+        f"📅 Abonelik bitiş: {_kacis(str(yeni_bitis.date()))}",
+        chat_id=telegram_id,
+    )
     return (
         f"✅ Abone eklendi: <code>{_kacis(telegram_id)}</code>\n"
         f"📅 Süre: {gun:g} gün · Bitiş: {_kacis(str(yeni_bitis.date()))}"
@@ -433,6 +445,281 @@ def komut_aboneler() -> str:
             satirlar.append(f"⌛ <code>{telegram_id}</code> · süresi doldu")
     satirlar += ["", f"Aktif abone: <b>{aktif_sayisi}</b>"]
     return "\n".join(satirlar)
+
+
+def _tel_norm(metin: str) -> str:
+    tablo = str.maketrans("çğıöşüâîû", "cgiosuaiu")
+    metin = (metin or "").casefold().translate(tablo)
+    metin = re.sub(r"[^a-z0-9]+", " ", metin)
+    return re.sub(r"\s+", " ", metin).strip()
+
+
+def _model_eslestir(metin: str) -> tuple[str | None, float]:
+    """Serbest metindeki modeli takip listesindeki kelimeyle eşleştirir."""
+    norm = " " + _tel_norm(metin).replace(" galaxy ", " ") + " "
+    tokenler = set(norm.split())
+    en_iyi: dict | None = None
+    en_iyi_uzunluk = 0
+    for item in takip_listesi_oku():
+        if item.get("tip") != "kelime":
+            continue
+        deger_norm = _tel_norm(str(item.get("deger") or "")).replace("galaxy", "").strip()
+        deger_tokenler = [t for t in deger_norm.split() if t]
+        if not deger_tokenler:
+            continue
+        if all(t in tokenler for t in deger_tokenler) and len(deger_norm) > en_iyi_uzunluk:
+            en_iyi = item
+            en_iyi_uzunluk = len(deger_norm)
+    if not en_iyi:
+        return None, 0.0
+    kayit = fiyat_gecmisi_oku().get("urunler", {}).get(str(en_iyi.get("id")), {})
+    referans = kayit.get("son_fiyat") or kayit.get("en_dusuk_fiyat") or 0
+    return str(en_iyi.get("deger")), float(referans)
+
+
+def _model_ismi(metin: str) -> str:
+    """Takip listesinde eşleşme yoksa metinden model adını ayıklar."""
+    kelimeler = str(metin or "").split()
+    secilen: list[str] = []
+    for kelime in kelimeler:
+        alt = kelime.casefold().strip(".,")
+        if re.fullmatch(r"\d+(gb|tb)", alt) or alt in ("pil", "tr"):
+            break
+        secilen.append(kelime)
+        if len(secilen) >= 5:
+            break
+    return " ".join(secilen) or "Cihaz"
+
+
+def _gorunen_model(metin: str, model: str | None) -> str:
+    """Eşleşen takip modelini korur; metindeki daha ayrıntılı adı (Pro/Ultra) tercih eder."""
+    ayiklanan = _model_ismi(metin)
+    if model and ayiklanan.casefold().startswith(model.casefold()) and len(ayiklanan) > len(model):
+        return ayiklanan
+    return model or ayiklanan
+
+
+def _cihaz_cozumle(metin: str) -> dict:
+    kn = _tel_norm(metin)
+    tokenler = kn.split()
+    depolama = None
+    m = re.search(r"(\d+)\s*(tb|gb)\b", kn)
+    if m:
+        depolama = int(m.group(1)) * (1024 if m.group(2) == "tb" else 1)
+    pil = None
+    for desen in (r"pil\s*(?:%|yuzde)?\s*(\d{2,3})", r"(\d{2,3})\s*(?:%|)\s*pil"):
+        pm = re.search(desen, kn)
+        if pm and 30 <= int(pm.group(1)) <= 100:
+            pil = int(pm.group(1))
+            break
+    renkler = {
+        "mor": "Mor", "siyah": "Siyah", "beyaz": "Beyaz", "mavi": "Mavi",
+        "gri": "Gri", "yesil": "Yeşil", "kirmizi": "Kırmızı",
+        "turuncu": "Turuncu", "titanyum": "Titanyum", "altin": "Altın",
+        "gold": "Gold", "silver": "Silver", "pembe": "Pembe",
+    }
+    renk = next((renkler[t] for t in tokenler if t in renkler), None)
+    return {
+        "depolama": depolama,
+        "pil": pil,
+        "renk": renk,
+        "ekran_degisen": "ekran degis" in kn or "ekran catlak" in kn,
+        "cizik_kirik": any(k in kn for k in ("cizik", "kirik", "catlak")),
+        "hatasiz": "hatasiz" in kn or "sorunsuz" in kn,
+        "kutulu": "kutu" in kn,
+        "ithalatci": "ithalat" in kn,
+        "tr_garantili": "turkiye garantili" in kn or "tr" in tokenler,
+    }
+
+
+def _hesapla_kritik(metin: str, coz: dict, ozet: str) -> tuple[str, list[str]]:
+    """Kritik kontrol listesi: varsa Groq, yoksa duruma göre sezgisel liste."""
+    kritik = [
+        "Face ID / parmak izi ve True Tone çalışıyor mu?",
+        "Ekran orijinal mi, titreme/ölü piksel var mı?",
+        "IMEI eşleşmesi, iCloud/kilit durumu ve servis geçmişi",
+        "Şarj soketi, hoparlör, mikrofon ve kamera (titreşim) kontrolü",
+    ]
+    if coz.get("pil") is not None and coz["pil"] < 85:
+        kritik.insert(0, f"Pil sağlığı %{coz['pil']}: değişim maliyeti alım fiyatına yansıtıldı mı?")
+    if coz.get("ekran_degisen"):
+        kritik.insert(0, "Değişen ekran: orijinallik (True Tone/otomatik parlaklık) mutlaka denetlensin")
+    try:
+        from ayarlar import GROQ_API_KEY, GROQ_MODEL, GROQ_YEDEK_MODELLER
+        from ai_filtre import _json_ayikla
+
+        if GROQ_API_KEY:
+            from groq import Groq
+
+            istemci = Groq(api_key=GROQ_API_KEY, timeout=25.0)
+            istem = (
+                "Sen ikinci el telefon alım satımında uzman bir esnaf danışmanısın. "
+                f"Cihaz bilgisi: \"{metin}\"\n"
+                "Şu JSON'u döndür: {\"ozet\":\"cihazın kısa durum özeti\","
+                "\"kritik\":[\"dükkanda kontrol edilmesi gereken en fazla 6 kritik madde\"]}\n"
+                "Kritik maddeler bu cihaza özel olsun (pil, ekran değişeni, Face ID, IMEI vb.)."
+            )
+            for model in [GROQ_MODEL] + [m for m in GROQ_YEDEK_MODELLER if m != GROQ_MODEL]:
+                try:
+                    yanit = istemci.chat.completions.create(
+                        model=model,
+                        messages=[{"role": "user", "content": istem}],
+                        temperature=0,
+                        max_tokens=500,
+                        response_format={"type": "json_object"},
+                    )
+                    veri = _json_ayikla((yanit.choices[0].message.content or "").strip())
+                    if veri and isinstance(veri.get("kritik"), list) and len(veri["kritik"]) >= 2:
+                        yeni_ozet = str(veri.get("ozet") or ozet).strip()[:160]
+                        yeni_kritik = [str(x).strip()[:140] for x in veri["kritik"] if str(x).strip()][:6]
+                        return yeni_ozet or ozet, yeni_kritik
+                except Exception:
+                    continue
+    except Exception:
+        pass
+    return ozet, kritik
+
+
+def hesapla_karti(metin: str) -> str:
+    """2. el & takas fiyat tablosu üretir (deterministik fiyat + AI kontrol listesi)."""
+    coz = _cihaz_cozumle(metin)
+    model, referans = _model_eslestir(metin)
+    ad = _gorunen_model(metin, model)
+    parcalar: list[str] = []
+    if coz["depolama"]:
+        parcalar.append(f"{coz['depolama']} GB")
+    if coz["renk"]:
+        parcalar.append(coz["renk"])
+    if coz["pil"] is not None:
+        parcalar.append(f"Pil %{coz['pil']}")
+    if coz["ekran_degisen"]:
+        parcalar.append("Ekran değişen")
+    if coz["hatasiz"]:
+        parcalar.append("Hatasız")
+    if coz["kutulu"]:
+        parcalar.append("Kutulu")
+    if coz["ithalatci"]:
+        parcalar.append("İthalatçı garantili")
+    elif coz["tr_garantili"]:
+        parcalar.append("TR garantili")
+    ozet = ad + (f" · {' · '.join(parcalar)}" if parcalar else "")
+    ozet, kritik = _hesapla_kritik(metin, coz, ozet)
+
+    if referans > 0:
+        vitrin = referans
+        if coz["depolama"] and coz["depolama"] >= 512:
+            vitrin *= 1.10
+        elif coz["depolama"] and coz["depolama"] >= 256:
+            vitrin *= 1.05
+        pil = coz["pil"]
+        if pil is None:
+            vitrin *= 0.95
+        elif pil >= 90:
+            vitrin *= 0.94
+        elif pil >= 85:
+            vitrin *= 0.88
+        elif pil >= 80:
+            vitrin *= 0.80
+        else:
+            vitrin *= 0.72
+        if coz["ekran_degisen"]:
+            vitrin *= 0.78
+        elif coz["cizik_kirik"]:
+            vitrin *= 0.90
+        elif coz["hatasiz"]:
+            vitrin *= 0.97
+        if coz["kutulu"]:
+            vitrin *= 1.02
+        vitrin = float(int(round(vitrin / 250.0) * 250))
+        alim = float(int(round(vitrin * 0.82 / 250.0) * 250))
+        kar = vitrin - alim
+        alim_metni = tl_formatla(alim)
+        vitrin_metni = tl_formatla(vitrin)
+        kar_metni = tl_formatla(kar)
+        referans_notu = f"📈 Sıfır dip referans: {tl_formatla(referans)}"
+    else:
+        alim_metni = vitrin_metni = kar_metni = "—"
+        referans_notu = "📈 Bu modelin güncel sıfır fiyatı takip geçmişinde yok"
+
+    satirlar = [
+        "🧮 <b>2. EL &amp; TAKAS FİYAT ANALİZİ</b>",
+        "",
+        f"🏷️ <b>Cihaz &amp; Kozmetik/Parça Özeti:</b> {_kacis(ozet)}",
+        referans_notu,
+        f"📉 <b>Önerilen Maksimum Alım Fiyatı (Esnaf Alış):</b> {alim_metni}",
+        f"📈 <b>Önerilen Vitrin Satış Fiyatı:</b> {vitrin_metni}",
+        f"💰 <b>Tahmini Net Kâr Marjı:</b> {('+' + kar_metni) if kar_metni != '—' else kar_metni}",
+        "⚠️ <b>Dükkanda Kontrol Edilmesi Gereken Kritik Noktalar:</b>",
+    ]
+    satirlar += [f"• {_kacis(madde)}" for madde in kritik]
+    satirlar.append("<i>Fiyatlar takip geçmişindeki sıfır dip fiyata göre tahmini hesaplanır; son kararı ekspertiz belirler.</i>")
+    return "\n".join(satirlar)
+
+
+def komut_hesapla(metin: str, chat_id: str | None = None) -> str:
+    if not metin.strip():
+        return "❌ Kullanım: <code>/hesapla iPhone 13 128GB pil 84 ekran değişen var</code>\nYa da cihaz bilgisini doğrudan yazman yeterli."
+    if chat_id:
+        def isi_yap() -> None:
+            try:
+                telegram_gonder(hesapla_karti(metin), chat_id=chat_id)
+            except Exception as hata:
+                log(f"Hesapla hatası: {hata}")
+                telegram_gonder(f"❌ Hesaplama yapılamadı: {_kacis(str(hata)[:250])}", chat_id=chat_id)
+
+        threading.Thread(target=isi_yap, daemon=True, name="hesapla").start()
+        return "⏳ <b>2. el fiyat analizi hazırlanıyor…</b>"
+    return hesapla_karti(metin)
+
+
+def ilan_karti(metin: str) -> str:
+    """Sahibinden/Dolap + Instagram/WhatsApp ilan metinleri üretir."""
+    coz = _cihaz_cozumle(metin)
+    model, _ref = _model_eslestir(metin)
+    fiyat = fiyat_ayikla(metin)
+    ad = _gorunen_model(metin, model)
+    ozellikler: list[str] = []
+    if coz["depolama"]:
+        ozellikler.append(f"{coz['depolama']} GB")
+    if coz["renk"]:
+        ozellikler.append(coz["renk"])
+    if coz["pil"] is not None:
+        ozellikler.append(f"Pil %{coz['pil']}")
+    if coz["hatasiz"]:
+        ozellikler.append("Hatasız")
+    if coz["ekran_degisen"]:
+        ozellikler.append("Ekran değişen (belirtildi)")
+    if coz["kutulu"]:
+        ozellikler.append("Kutulu")
+    garanti_metni = (
+        "İthalatçı Garantili"
+        if coz["ithalatci"]
+        else ("TR Garantili" if coz["tr_garantili"] else "Garanti durumu için sorunuz")
+    )
+    ozellik_metni = " · ".join(ozellikler)
+    fiyat_metni = tl_formatla(fiyat) if fiyat else "Fiyat için sorunuz"
+    baslik = f"{ad} {ozellik_metni} | {garanti_metni} | {fiyat_metni}".strip()
+    return (
+        "📣 <b>İLAN METİNLERİ HAZIR — kopyala yapıştır!</b>\n\n"
+        "<b>1) Sahibinden / Dolap</b>\n"
+        f"<b>Başlık:</b> {_kacis(baslik[:120])}\n\n"
+        "<b>Açıklama:</b>\n"
+        f"{_kacis(ad)} ({_kacis(ozellik_metni or 'özellikler için sorunuz')}) satılıktır.\n"
+        f"• Garanti: {_kacis(garanti_metni)}\n"
+        f"• Durum: {_kacis('Hatasız, ilk sahibinden' if coz['hatasiz'] else 'İlanda belirtildiği gibidir')}\n"
+        f"• Fiyat: <b>{_kacis(fiyat_metni)}</b>\n"
+        "Ciddi alıcılar mesaj atabilir, takas değerlendirilir.\n\n"
+        "<b>2) Instagram Hikâye / WhatsApp Durum</b>\n"
+        f"📱 {_kacis((ad + ' ' + ozellik_metni).strip())}\n"
+        f"💵 <b>{_kacis(fiyat_metni)}</b> — {_kacis(garanti_metni)}\n"
+        "📩 Bilgi ve sipariş için DM / mesaj atın! 🔥"
+    )
+
+
+def komut_ilan(metin: str) -> str:
+    if not metin.strip():
+        return "❌ Kullanım: <code>/ilan iPhone 14 Pro 256GB Mor pil 90 kutulu hatasız TR 48.500 TL</code>"
+    return ilan_karti(metin)
 
 
 def komut_sifirla() -> str:
@@ -533,10 +820,22 @@ def _selam_mi(metin: str) -> bool:
     return kucuk in _SELAMLAR or kucuk.endswith("?") or len(kucuk) > 160
 
 
-def komutu_isle(metin: str) -> str | None:
+def komutu_isle(
+    metin: str,
+    admin: bool = True,
+    abone: bool = False,
+    chat_id: str | None = None,
+) -> str | None:
     komut, kalan = _komut_ayikla(metin)
     if komut in ("/start", "/yardim", "/help"):
         return yardim_metni()
+    # Abone özellikleri (admin + aktif aboneler)
+    if komut == "/hesapla":
+        return komut_hesapla(kalan, chat_id=chat_id)
+    if komut == "/ilan":
+        return komut_ilan(kalan)
+    if komut and not admin:
+        return "⛔ Bu komut yalnızca yönetici içindir.\nSize açık olanlar: <code>/hesapla</code> ve <code>/ilan</code> (cihaz bilgisini doğrudan da yazabilirsiniz)."
     if komut == "/baslat":
         return komut_baslat()
     if komut == "/durdur":
@@ -563,11 +862,13 @@ def komutu_isle(metin: str) -> str | None:
         return komut_durum()
     if komut:
         return f"❓ Bilinmeyen komut: {_kacis(komut)}\n\n{yardim_metni()}"
-    # Komut yazılmadan gönderilen ürün adları da takibe alınır.
+    # Serbest metin: admine ürün ekleme, aboneye 2. el hesaplayıcı.
     if metin.strip():
         if _selam_mi(metin):
             return yardim_metni()
-        return komut_ekle(metin)
+        if admin:
+            return komut_ekle(metin)
+        return komut_hesapla(metin, chat_id=chat_id)
     return None
 
 
@@ -596,6 +897,8 @@ def _komutlari_kur() -> None:
         {"command": "abone_ekle", "description": "Telefoncu abonesi ekle (admin)"},
         {"command": "abone_sil", "description": "Abone erişimini kapat (admin)"},
         {"command": "aboneler", "description": "Aktif aboneler ve kalan günler (admin)"},
+        {"command": "hesapla", "description": "2. el/takas fiyat analizi (aboneler)"},
+        {"command": "ilan", "description": "Sahibinden + Instagram ilan metni üret (aboneler)"},
         {"command": "durum", "description": "Bot durumunu göster"},
         {"command": "yardim", "description": "Yardım"},
     ]
@@ -725,13 +1028,17 @@ def main() -> int:
                 if not mesaj:
                     continue
                 sohbet_id = str(mesaj.get("chat", {}).get("id", ""))
-                if sohbet_id != str(TELEGRAM_CHAT_ID):
+                admin_mi = sohbet_id == str(TELEGRAM_CHAT_ID)
+                abone_mi = (not admin_mi) and sohbet_id in aktif_abone_idleri()
+                if not admin_mi and not abone_mi:
                     # Yetkisiz sohbetler tamamen yok sayılır.
                     continue
                 metin = mesaj.get("text") or ""
                 if not metin:
                     continue
-                cevap = komutu_isle(metin)
+                cevap = komutu_isle(
+                    metin, admin=admin_mi, abone=abone_mi, chat_id=sohbet_id
+                )
                 if cevap:
                     telegram_gonder(cevap, chat_id=sohbet_id)
         except KeyboardInterrupt:

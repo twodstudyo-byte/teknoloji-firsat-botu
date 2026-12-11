@@ -163,6 +163,10 @@ def ai_ile_filtrele(sorgu: str, adaylar: list[Urun]) -> tuple[list[Urun], str]:
         return [], "yerel filtre: uygun aday yok"
     for _u in yerel:
         _u.garanti = garanti_tahmini(_u.baslik)
+    # B2B kuralı: garantisi açıkça belirtilmeyen ilan onaylanmaz.
+    yerel = [u for u in yerel if u.garanti != GARANTI_BELIRSIZ]
+    if not yerel:
+        return [], "garantisi belirtilen uygun aday yok"
 
     if not GROQ_API_KEY:
         return yerel, "Groq anahtarı yok; yerel filtre kullanıldı"
@@ -289,7 +293,9 @@ def ai_ile_filtrele(sorgu: str, adaylar: list[Urun]) -> tuple[list[Urun], str]:
                 if not supheli_mi(urun.baslik) and urun not in secilen:
                     kod = str(garanti_veri.get(str(i)) or garanti_veri.get(i) or "").upper()
                     urun.garanti = _GARANTI_KODLARI.get(kod) or garanti_tahmini(urun.baslik)
-                    secilen.append(urun)
+                    # Garantisi belli olmayan cihaz B2B akışına girmez.
+                    if urun.garanti != GARANTI_BELIRSIZ:
+                        secilen.append(urun)
 
         if not secilen:
             return [], "AI hiçbir adayı onaylamadı (muhtemelen hepsi aldatıcı)"
