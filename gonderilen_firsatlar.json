@@ -1,5 +1,5 @@
 {
-  "son_guncelleme": "2026-12-15T07:07:34+00:00",
+  "son_guncelleme": "2026-12-15T09:31:02+00:00",
   "firsatlar": {
     "9db05463bff7": {
       "ad": "TP-Link Tapo C210 3 MP 2K IP Wi-Fi Güvenlik Kamerası",
@@ -153,9 +153,9 @@
     },
     "3afe03234543": {
       "ad": "Windows 10 Pro Kutulu FQC-08977 İşletim Sistemi",
-      "fiyat": 600.0,
+      "fiyat": 550.0,
       "link": "https://www.akakce.com/isletim-sistemi/en-ucuz-microsoft-windows-10-pro-kutulu-fqc-08977-fiyati,5547087.html",
-      "tarih": "2026-12-12T07:11:53+00:00"
+      "tarih": "2026-12-15T09:30:58+00:00"
     },
     "5202504aff65": {
       "ad": "Agv K1 S Full Face Motor Kaskı",
@@ -612,6 +612,12 @@
       "fiyat": 50099.0,
       "link": "https://www.akakce.com/monitor/en-ucuz-asus-rog-strix-oled-xg32ucwmg-32-0-03-ms-4k-240-hz-full-hd-480-hz-oyuncu-u-fiyati,1045901548.html",
       "tarih": "2026-12-15T07:07:33+00:00"
+    },
+    "cddc5939cf1d": {
+      "ad": "Braun Satin Hair 7 AS 720 Saç Fırçası",
+      "fiyat": 4650.0,
+      "link": "https://www.akakce.com/sac-duzlestirici/en-ucuz-braun-satin-hair-7-as-720-sac-fircasi-fiyati,408569.html",
+      "tarih": "2026-12-15T09:31:01+00:00"
     }
   }
 }
