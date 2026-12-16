@@ -1,5 +1,5 @@
 {
-  "son_guncelleme": "2026-12-16T06:01:02+00:00",
+  "son_guncelleme": "2026-12-16T06:45:16+00:00",
   "firsatlar": {
     "9db05463bff7": {
       "ad": "TP-Link Tapo C210 3 MP 2K IP Wi-Fi Güvenlik Kamerası",
@@ -810,6 +810,24 @@
       "fiyat": 46042.71,
       "link": "https://www.akakce.com/anakart/en-ucuz-asus-rog-strix-x570-f-gaming-amd-am4-ddr4-atx-fiyati,505906338.html",
       "tarih": "2026-12-16T06:01:00+00:00"
+    },
+    "f2fcfd917e1c": {
+      "ad": "Zyxel VMG3625-T50B 4 Port 1200 Mbps 5GHz VDSL2 Modem",
+      "fiyat": 2321.0,
+      "link": "https://www.akakce.com/modem/en-ucuz-zyxel-vmg3625-t50b-1200-mbps-vdsl2-fiyati,873225930.html",
+      "tarih": "2026-12-16T06:45:10+00:00"
+    },
+    "60cc75581cdc": {
+      "ad": "Asus TUF Gaming VG249Q3R 23.8\" 1 ms Full HD IPS 180 Hz Oyuncu Monitörü",
+      "fiyat": 18212.22,
+      "link": "https://www.akakce.com/monitor/en-ucuz-asus-tuf-gaming-vg249q3r-23-8-1-ms-full-hd-ips-180-hz-oyuncu-u-fiyati,802118401.html",
+      "tarih": "2026-12-16T06:45:12+00:00"
+    },
+    "6dacb017a551": {
+      "ad": "Epson EcoTank L8180 Wi-Fi + Tarayıcı Renkli Çok Fonksiyonlu Tanklı Mürekkep Püskürtmeli Yazıcı",
+      "fiyat": 64900.0,
+      "link": "https://www.akakce.com/murekkep-puskurtmeli-yazici/en-ucuz-epson-ecotank-l8180-a3-cok-fonk-yazici-fiyati,1351150658.html",
+      "tarih": "2026-12-16T06:45:14+00:00"
     }
   }
 }
