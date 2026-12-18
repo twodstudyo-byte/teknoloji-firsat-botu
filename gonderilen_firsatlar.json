@@ -1,5 +1,5 @@
 {
-  "son_guncelleme": "2026-12-18T11:07:28+00:00",
+  "son_guncelleme": "2026-12-18T12:00:34+00:00",
   "firsatlar": {
     "9db05463bff7": {
       "ad": "TP-Link Tapo C210 3 MP 2K IP Wi-Fi Güvenlik Kamerası",
@@ -825,9 +825,9 @@
     },
     "6dacb017a551": {
       "ad": "Epson EcoTank L8180 Wi-Fi + Tarayıcı Renkli Çok Fonksiyonlu Tanklı Mürekkep Püskürtmeli Yazıcı",
-      "fiyat": 64900.0,
+      "fiyat": 51999.0,
       "link": "https://www.akakce.com/murekkep-puskurtmeli-yazici/en-ucuz-epson-ecotank-l8180-a3-cok-fonk-yazici-fiyati,1351150658.html",
-      "tarih": "2026-12-16T06:45:14+00:00"
+      "tarih": "2026-12-18T12:00:30+00:00"
     },
     "e0e0bb1e9aea": {
       "ad": "Xiaomi Vacuum Cleaner G20 Şarjlı Dikey Süpürge",
@@ -1446,6 +1446,12 @@
       "fiyat": 69999.0,
       "link": "https://www.akakce.com/ekran-karti/en-ucuz-asus-rtx-5060-ti-tuf-gaming-oc-edition-tuf-rtx5060ti-o16g-gaming-128-bit-gddr7-16-gb-fiyati,1017831573.html",
       "tarih": "2026-12-18T11:07:26+00:00"
+    },
+    "39aa74dc0b21": {
+      "ad": "Gigabyte RTX 5080 Gaming OC 16G GV-N5080GAMING OC-16GD 256 Bit GDDR7 16 GB Ekran Kartı",
+      "fiyat": 139999.0,
+      "link": "https://www.akakce.com/ekran-karti/en-ucuz-gigabyte-rtx-5080-gaming-oc-16g-gv-n5080gaming-oc-16gd-256-bit-gddr7-16-gb-fiyati,903196738.html",
+      "tarih": "2026-12-18T12:00:32+00:00"
     }
   }
 }
