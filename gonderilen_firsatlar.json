@@ -1,5 +1,5 @@
 {
-  "son_guncelleme": "2026-12-19T09:59:35+00:00",
+  "son_guncelleme": "2026-12-19T10:24:27+00:00",
   "firsatlar": {
     "9db05463bff7": {
       "ad": "TP-Link Tapo C210 3 MP 2K IP Wi-Fi Güvenlik Kamerası",
@@ -69,9 +69,9 @@
     },
     "6fb3b8868f35": {
       "ad": "PowerColor RX 6600 Fighter 8GBD6-3DH 128 Bit GDDR6 8 GB Ekran Kartı",
-      "fiyat": 21701.0,
+      "fiyat": 19933.0,
       "link": "https://www.akakce.com/ekran-karti/en-ucuz-powercolor-fighter-radeon-rx-6600-8gbd6-3dh-128-bit-gddr6-8-gb-fiyati,1452881707.html",
-      "tarih": "2026-12-11T17:56:26+00:00"
+      "tarih": "2026-12-19T10:24:25+00:00"
     },
     "13444acbcff7": {
       "ad": "MSI MAG B650 Tomahawk Wi-Fi AMD AM5 DDR5 ATX Anakart",
@@ -1620,6 +1620,12 @@
       "fiyat": 113999.0,
       "link": "https://www.akakce.com/cep-telefonu/en-ucuz-samsung-galaxy-s26-ultra-1-tb-fiyati,1430244946.html",
       "tarih": "2026-12-19T09:28:50+00:00"
+    },
+    "c5c5147bfc53": {
+      "ad": "Thrustmaster T.16000M Fcs Flight Stick Joystick",
+      "fiyat": 3999.0,
+      "link": "https://www.akakce.com/joystick/en-ucuz-thrustmaster-t-16000m-fcs-flight-stick-fiyati,1050390312.html",
+      "tarih": "2026-12-19T10:24:23+00:00"
     }
   }
 }
