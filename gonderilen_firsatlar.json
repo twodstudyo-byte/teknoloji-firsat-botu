@@ -1,5 +1,5 @@
 {
-  "son_guncelleme": "2026-12-19T15:18:38+00:00",
+  "son_guncelleme": "2026-12-19T15:55:08+00:00",
   "firsatlar": {
     "9db05463bff7": {
       "ad": "TP-Link Tapo C210 3 MP 2K IP Wi-Fi Güvenlik Kamerası",
@@ -1710,6 +1710,12 @@
       "fiyat": 85879.56,
       "link": "https://www.akakce.com/ekran-karti/en-ucuz-asus-rtx-5070-tuf-rtx5070-o12g-gaming-192-bit-gddr7-12-gb-fiyati,903115251.html",
       "tarih": "2026-12-19T14:54:25+00:00"
+    },
+    "7d46cd18903c": {
+      "ad": "TP-Link Deco X50 3000 Mbps Router",
+      "fiyat": 3929.0,
+      "link": "https://www.akakce.com/router/en-ucuz-tp-link-deco-x50-3000-mbps-1-li-fiyati,302614237.html",
+      "tarih": "2026-12-19T15:55:06+00:00"
     }
   }
 }
