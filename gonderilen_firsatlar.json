@@ -1,5 +1,5 @@
 {
-  "son_guncelleme": "2026-12-27T20:17:50+00:00",
+  "son_guncelleme": "2026-12-27T20:57:32+00:00",
   "firsatlar": {
     "9db05463bff7": {
       "ad": "TP-Link Tapo C210 3 MP 2K IP Wi-Fi Güvenlik Kamerası",
@@ -3336,6 +3336,12 @@
       "fiyat": 4259.43,
       "link": "https://www.akakce.com/islemci-sogutucu/en-ucuz-deep-cool-ak620-zero-dark-fiyati,173882597.html",
       "tarih": "2026-12-27T17:54:00+00:00"
+    },
+    "4e92973dd18b": {
+      "ad": "Aqara Akıllı Tekli Priz",
+      "fiyat": 2100.0,
+      "link": "https://www.akakce.com/akilli-priz/en-ucuz-aqara-sp-euc01-fiyati,328045277.html",
+      "tarih": "2026-12-27T20:57:30+00:00"
     }
   }
 }
