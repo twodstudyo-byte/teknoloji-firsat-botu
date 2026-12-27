@@ -1,5 +1,5 @@
 {
-  "son_guncelleme": "2026-12-27T21:56:29+00:00",
+  "son_guncelleme": "2026-12-27T22:21:59+00:00",
   "firsatlar": {
     "9db05463bff7": {
       "ad": "TP-Link Tapo C210 3 MP 2K IP Wi-Fi Güvenlik Kamerası",
@@ -3342,6 +3342,12 @@
       "fiyat": 2100.0,
       "link": "https://www.akakce.com/akilli-priz/en-ucuz-aqara-sp-euc01-fiyati,328045277.html",
       "tarih": "2026-12-27T20:57:30+00:00"
+    },
+    "40354d763eeb": {
+      "ad": "Anker SoundCore Life Q30 Kulak Üstü Bluetooth Kulaklık",
+      "fiyat": 4084.05,
+      "link": "https://www.akakce.com/bluetooth-kulaklik/en-ucuz-anker-soundcore-life-q30-kulak-ustu-fiyati,902875489.html",
+      "tarih": "2026-12-27T22:21:57+00:00"
     }
   }
 }
