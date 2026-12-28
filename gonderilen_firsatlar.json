@@ -1,5 +1,5 @@
 {
-  "son_guncelleme": "2026-12-28T12:08:42+00:00",
+  "son_guncelleme": "2026-12-28T13:35:46+00:00",
   "firsatlar": {
     "9db05463bff7": {
       "ad": "TP-Link Tapo C210 3 MP 2K IP Wi-Fi Güvenlik Kamerası",
@@ -2601,9 +2601,9 @@
     },
     "2eb4a5f723e0": {
       "ad": "MacBook Air M2 16 GB 256 GB SSD 13.6\" Notebook",
-      "fiyat": 73999.0,
+      "fiyat": 14997.0,
       "link": "https://www.akakce.com/laptop-notebook/en-ucuz-macbook-air-m2-16-gb-256-gb-ssd-13-6-notebook-fiyati,824481159.html",
-      "tarih": "2026-12-24T09:38:31+00:00"
+      "tarih": "2026-12-28T13:35:44+00:00"
     },
     "266811f9ae54": {
       "ad": "MacBook Pro M4 16 GB 512 GB SSD 14.2\" Notebook",
@@ -3456,6 +3456,12 @@
       "fiyat": 42863.06,
       "link": "https://www.akakce.com/robot-supurge/en-ucuz-ecovacs-deebot-t90-pro-omni-cop-istasyonlu-akilli-fiyati,1447622677.html",
       "tarih": "2026-12-28T12:08:40+00:00"
+    },
+    "85926baf7db5": {
+      "ad": "New Life Coenz QH Ubiquinol 60 Kapsül",
+      "fiyat": 890.99,
+      "link": "https://www.akakce.com/antioksidan/en-ucuz-new-life-coenz-qh-60-kapsul-fiyati,482241650.html",
+      "tarih": "2026-12-28T13:35:41+00:00"
     }
   }
 }
