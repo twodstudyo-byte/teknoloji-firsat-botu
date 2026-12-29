@@ -1,5 +1,5 @@
 {
-  "son_guncelleme": "2026-12-29T20:11:23+00:00",
+  "son_guncelleme": "2026-12-29T21:06:35+00:00",
   "firsatlar": {
     "9db05463bff7": {
       "ad": "TP-Link Tapo C210 3 MP 2K IP Wi-Fi Güvenlik Kamerası",
@@ -3702,6 +3702,12 @@
       "fiyat": 95793.75,
       "link": "https://www.akakce.com/televizyon/en-ucuz-tcl-85c6k-4k-ultra-hd-85-216-ekran-uydu-alicili-google-smart-miniled-tv-fiyati,1175289308.html",
       "tarih": "2026-12-29T19:27:18+00:00"
+    },
+    "bdd0e7d99cee": {
+      "ad": "Sonoff Dual R3 Akıllı Röle",
+      "fiyat": 800.98,
+      "link": "https://www.akakce.com/akilli-role/en-ucuz-sonoff-dual-r3-fiyati,778805603.html",
+      "tarih": "2026-12-29T21:06:33+00:00"
     }
   }
 }
